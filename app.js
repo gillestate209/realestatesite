@@ -1,140 +1,385 @@
-// Mobile Navigation Toggle Logic
-const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-const mobileMenu = document.getElementById('mobile-menu');
-const menuIcon = document.getElementById('menu-icon');
-const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+// ==========================================
+// THE GILL TEAM - APPLICATION LOGIC & FORMSPREE
+// Endpoint: https://formspree.io/f/xpprzepw
+// ==========================================
+
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpprzepw";
+
+// ------------------------------------------
+// 1. Mobile Navigation & Smooth Scrolling
+// ------------------------------------------
+const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+const mobileMenu = document.getElementById("mobile-menu");
+const menuIcon = document.getElementById("menu-icon");
+const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+
+function setMobileMenuState(open) {
+    if (!mobileMenu || !menuIcon) return;
+    if (open) {
+        mobileMenu.classList.remove("hidden");
+        menuIcon.classList.remove("fa-bars");
+        menuIcon.classList.add("fa-xmark");
+    } else {
+        mobileMenu.classList.add("hidden");
+        menuIcon.classList.remove("fa-xmark");
+        menuIcon.classList.add("fa-bars");
+    }
+}
 
 if (mobileMenuBtn) {
-    mobileMenuBtn.addEventListener('click', () => {
-        const isHidden = mobileMenu.classList.contains('hidden');
-        if (isHidden) {
-            mobileMenu.classList.remove('hidden');
-            menuIcon.classList.remove('fa-bars');
-            menuIcon.classList.add('fa-xmark');
+    mobileMenuBtn.addEventListener("click", () => {
+        const isHidden = mobileMenu ? mobileMenu.classList.contains("hidden") : true;
+        setMobileMenuState(isHidden);
+    });
+}
+
+mobileNavLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+        setMobileMenuState(false);
+    });
+});
+
+// Smooth scroll helper for anchor links while accounting for fixed header offset
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href");
+        if (!targetId || targetId === "#") return;
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+            e.preventDefault();
+            const headerOffset = 84;
+            const elementPosition = targetEl.getBoundingClientRect().top + window.pageYOffset;
+            const offsetPosition = Math.max(0, elementPosition - headerOffset);
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+            });
+            setMobileMenuState(false);
+        }
+    });
+});
+
+// ------------------------------------------
+// 2. Hero Dual-Tab Switcher Logic
+// ------------------------------------------
+function switchTab(tab) {
+    const valuationBtn = document.getElementById("tab-valuation-btn");
+    const offmarketBtn = document.getElementById("tab-offmarket-btn");
+    const valuationContent = document.getElementById("tab-valuation-content");
+    const offmarketContent = document.getElementById("tab-offmarket-content");
+
+    if (!valuationBtn || !offmarketBtn || !valuationContent || !offmarketContent) return;
+
+    if (tab === "valuation") {
+        valuationBtn.className =
+            "py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-navy-900 bg-white shadow-sm flex items-center justify-center space-x-2";
+        offmarketBtn.className =
+            "py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-slate-600 hover:text-navy-900 flex items-center justify-center space-x-2";
+
+        valuationContent.classList.remove("hidden");
+        offmarketContent.classList.add("hidden");
+    } else {
+        offmarketBtn.className =
+            "py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-navy-900 bg-white shadow-sm flex items-center justify-center space-x-2";
+        valuationBtn.className =
+            "py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-slate-600 hover:text-navy-900 flex items-center justify-center space-x-2";
+
+        offmarketContent.classList.remove("hidden");
+        valuationContent.classList.add("hidden");
+    }
+}
+
+// ------------------------------------------
+// 3. Local Market Hub Filtering
+// ------------------------------------------
+function filterMarketCards(city) {
+    const cards = document.querySelectorAll(".market-card");
+    const filterBtns = document.querySelectorAll(".market-filter-btn");
+
+    filterBtns.forEach((btn) => {
+        if (btn.getAttribute("data-city") === city) {
+            btn.className =
+                "market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-navy-950 text-white shadow-sm";
         } else {
-            mobileMenu.classList.add('hidden');
-            menuIcon.classList.remove('fa-xmark');
-            menuIcon.classList.add('fa-bars');
+            btn.className =
+                "market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-slate-100 text-slate-600 hover:bg-slate-200";
+        }
+    });
+
+    cards.forEach((card) => {
+        if (city === "all" || card.getAttribute("data-city") === city) {
+            card.classList.remove("hidden");
+        } else {
+            card.classList.add("hidden");
         }
     });
 }
 
-mobileNavLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        menuIcon.classList.remove('fa-xmark');
-        menuIcon.classList.add('fa-bars');
-    });
-});
-
-// Hero Dual Tab Switcher Logic
-function switchTab(tab) {
-    const valuationBtn = document.getElementById('tab-valuation-btn');
-    const offmarketBtn = document.getElementById('tab-offmarket-btn');
-    const valuationContent = document.getElementById('tab-valuation-content');
-    const offmarketContent = document.getElementById('tab-offmarket-content');
-
-    if (tab === 'valuation') {
-        valuationBtn.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-navy-900 bg-white shadow-sm flex items-center justify-center space-x-2';
-        offmarketBtn.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-slate-600 hover:text-navy-900 flex items-center justify-center space-x-2';
-        
-        valuationContent.classList.remove('hidden');
-        offmarketContent.classList.add('hidden');
-    } else {
-        offmarketBtn.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-navy-900 bg-white shadow-sm flex items-center justify-center space-x-2';
-        valuationBtn.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-slate-600 hover:text-navy-900 flex items-center justify-center space-x-2';
-        
-        offmarketContent.classList.remove('hidden');
-        valuationContent.classList.add('hidden');
-    }
-}
-
-// Modal Control Logic
+// ------------------------------------------
+// 4. Modal Open / Close Controls
+// ------------------------------------------
 function showModal(htmlContent) {
-    const backdrop = document.getElementById('modal-backdrop');
-    const container = document.getElementById('modal-content');
+    const backdrop = document.getElementById("modal-backdrop");
+    const container = document.getElementById("modal-content");
+    if (!backdrop || !container) return;
     container.innerHTML = htmlContent;
-    backdrop.classList.remove('hidden');
+    backdrop.classList.remove("hidden");
 }
 
 function closeModal() {
-    const backdrop = document.getElementById('modal-backdrop');
-    backdrop.classList.add('hidden');
+    const backdrop = document.getElementById("modal-backdrop");
+    if (!backdrop) return;
+    backdrop.classList.add("hidden");
 }
 
-document.getElementById('modal-backdrop')?.addEventListener('click', (e) => {
-    if (e.target.id === 'modal-backdrop') {
+document.getElementById("modal-backdrop")?.addEventListener("click", (e) => {
+    if (e.target && e.target.id === "modal-backdrop") {
         closeModal();
     }
 });
 
-// Form Handlers
-function handleValuationSubmit(event) {
-    event.preventDefault();
-    const estLow = 620000;
-    const estHigh = 655000;
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        closeModal();
+    }
+});
 
-    const modalHtml = `
-        <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
-            <i class="fa-solid fa-calculator"></i>
-        </div>
-        <h3 class="font-serif text-2xl font-bold text-navy-900">Valuation Preview Generated!</h3>
-        <p class="text-xs text-slate-500">Based on recent neighborhood sales data in your zip code:</p>
-        <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl my-3">
-            <span class="text-xs text-slate-500 block uppercase font-bold tracking-wider">Estimated Home Value Range</span>
-            <span class="text-2xl font-serif font-bold text-gold-600">$${estLow.toLocaleString()} - $${estHigh.toLocaleString()}</span>
-        </div>
-        <p class="text-xs text-slate-600 leading-relaxed">
-            Thank you! A detailed multi-page Comparative Market Analysis (CMA) report has been dispatched to your email. Our local specialist will reach out shortly.
-        </p>
-    `;
-    showModal(modalHtml);
-    event.target.reset();
+// ------------------------------------------
+// 5. Formspree Submission Helper
+// ------------------------------------------
+async function submitToFormspree(payload) {
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        const message =
+            data?.errors?.[0]?.message ||
+            "Unable to submit your request right now. Please try again or call (209) 555-0199.";
+        throw new Error(message);
+    }
+    return data;
 }
 
-function handleOffMarketSubmit(event) {
-    event.preventDefault();
+function setSubmitButtonLoading(formElement, isLoading, loadingText = "Submitting...") {
+    if (!formElement) return;
+    const btn = formElement.querySelector('button[type="submit"]');
+    if (!btn) return;
+
+    if (isLoading) {
+        btn.dataset.originalHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.classList.add("opacity-75", "cursor-not-allowed");
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i><span>${loadingText}</span>`;
+    } else {
+        if (btn.dataset.originalHtml) {
+            btn.innerHTML = btn.dataset.originalHtml;
+        }
+        btn.disabled = false;
+        btn.classList.remove("opacity-75", "cursor-not-allowed");
+    }
+}
+
+function showSubmissionErrorModal(errorMessage) {
     const modalHtml = `
-        <div class="w-14 h-14 bg-gold-100 text-gold-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
-            <i class="fa-solid fa-crown"></i>
+        <div class="w-14 h-14 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
+            <i class="fa-solid fa-triangle-exclamation"></i>
         </div>
-        <h3 class="font-serif text-2xl font-bold text-navy-900">VIP Off-Market List Confirmed!</h3>
-        <p class="text-xs text-slate-500">Welcome to The Gill Team Exclusive Buyer Circle.</p>
-        <div class="p-4 bg-navy-900 text-white rounded-2xl my-3 text-left space-y-2">
-            <div class="flex items-center space-x-2 text-gold-400 text-xs font-bold">
-                <i class="fa-solid fa-check-circle"></i>
-                <span>Priority Alerts Activated</span>
+        <h3 class="font-serif text-2xl font-bold text-navy-900">Submission Error</h3>
+        <p class="text-xs text-slate-600 leading-relaxed my-3">${errorMessage}</p>
+    `;
+    showModal(modalHtml);
+}
+
+// ------------------------------------------
+// 6. Tab A: Home Valuation Form Handler
+// ------------------------------------------
+async function handleValuationSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+
+    const addressInput = document.getElementById("val-address") || form.querySelector('input[type="text"]');
+    const selects = form.querySelectorAll("select");
+    const textInputs = form.querySelectorAll('input[type="text"]');
+    const emailInput = form.querySelector('input[type="email"]');
+    const phoneInput = form.querySelector('input[type="tel"]');
+
+    const address = addressInput?.value?.trim() || "";
+    const bedrooms = selects[0]?.value || "";
+    const bathrooms = selects[1]?.value || "";
+    const fullName =
+        textInputs.length > 1
+            ? textInputs[textInputs.length - 1]?.value?.trim() || ""
+            : "";
+    const email = emailInput?.value?.trim() || "";
+    const phone = phoneInput?.value?.trim() || "";
+
+    const payload = {
+        _subject: `New Home Valuation Lead: ${address || "Central Valley"}`,
+        form_type: "What's My Home Worth? (Home Valuation)",
+        property_address: address,
+        bedrooms,
+        bathrooms,
+        full_name: fullName,
+        email,
+        phone
+    };
+
+    setSubmitButtonLoading(form, true, "Sending Valuation...");
+
+    try {
+        await submitToFormspree(payload);
+
+        const estLow = 620000;
+        const estHigh = 655000;
+
+        const modalHtml = `
+            <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
+                <i class="fa-solid fa-calculator"></i>
             </div>
-            <p class="text-xs text-slate-300">You will receive SMS and email alerts within 15 minutes of any new unlisted seller leads in your target budget.</p>
-        </div>
-    `;
-    showModal(modalHtml);
-    event.target.reset();
+            <h3 class="font-serif text-2xl font-bold text-navy-900">Valuation Analysis Generated!</h3>
+            <p class="text-xs text-slate-500">Neighborhood sold analysis for <strong>${address || "your property"}</strong>:</p>
+            <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl my-3">
+                <span class="text-xs text-slate-500 block uppercase font-bold tracking-wider">Estimated Property Value</span>
+                <span class="text-2xl font-serif font-bold text-gold-600">$${estLow.toLocaleString()} - $${estHigh.toLocaleString()}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Your valuation request has been sent to The Gill Team. A detailed Comparative Market Analysis (CMA) report will be delivered to <strong>${email}</strong>.
+            </p>
+        `;
+        showModal(modalHtml);
+        form.reset();
+    } catch (err) {
+        showSubmissionErrorModal(err.message);
+    } finally {
+        setSubmitButtonLoading(form, false);
+    }
 }
 
-function handleContactSubmit(event) {
+// ------------------------------------------
+// 7. Tab B: Off-Market Buyer List Form Handler
+// ------------------------------------------
+async function handleOffMarketSubmit(event) {
     event.preventDefault();
-    const modalHtml = `
-        <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
-            <i class="fa-solid fa-paper-plane"></i>
-        </div>
-        <h3 class="font-serif text-2xl font-bold text-navy-900">Consultation Request Received</h3>
-        <p class="text-xs text-slate-500">Thank you for reaching out to The Gill Team.</p>
-        <p class="text-xs text-slate-600 leading-relaxed my-3">
-            One of our senior Central Valley agents will call you back within 1-2 business hours. For immediate assistance, feel free to call us at <strong>(209) 555-0199</strong>.
-        </p>
-    `;
-    showModal(modalHtml);
-    event.target.reset();
+    const form = event.target;
+
+    const selects = form.querySelectorAll("select");
+    const nameInput = form.querySelector('input[type="text"]');
+    const emailInput = form.querySelector('input[type="email"]');
+    const phoneInput = form.querySelector('input[type="tel"]');
+
+    const targetCity = selects[0]?.value || "";
+    const budgetRange = selects[1]?.value || "";
+    const propertyType = selects[2]?.value || "";
+    const fullName = nameInput?.value?.trim() || "";
+    const email = emailInput?.value?.trim() || "";
+    const phone = phoneInput?.value?.trim() || "";
+
+    const payload = {
+        _subject: `New Off-Market Buyer Lead: ${targetCity} (${budgetRange})`,
+        form_type: "Join Off-Market Buyer List",
+        target_city: targetCity,
+        budget_range: budgetRange,
+        property_type: propertyType,
+        full_name: fullName,
+        email,
+        phone
+    };
+
+    setSubmitButtonLoading(form, true, "Joining VIP List...");
+
+    try {
+        await submitToFormspree(payload);
+
+        const modalHtml = `
+            <div class="w-14 h-14 bg-gold-100 text-gold-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-navy-900">VIP Off-Market Access Granted!</h3>
+            <p class="text-xs text-slate-500">Welcome to The Gill Team Exclusive Buyer Circle.</p>
+            <div class="p-4 bg-navy-950 text-white rounded-2xl my-3 text-left space-y-2">
+                <div class="flex items-center space-x-2 text-gold-400 text-xs font-bold">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>Priority Alerts Activated (${targetCity})</span>
+                </div>
+                <p class="text-xs text-slate-300">We have registered your criteria (${budgetRange}) and will notify you of matching off-market opportunities.</p>
+            </div>
+        `;
+        showModal(modalHtml);
+        form.reset();
+    } catch (err) {
+        showSubmissionErrorModal(err.message);
+    } finally {
+        setSubmitButtonLoading(form, false);
+    }
 }
 
-function openCityInsight(city, price, days, trend) {
+// ------------------------------------------
+// 8. Direct Contact Form Handler
+// ------------------------------------------
+async function handleContactSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+
+    const nameInput = form.querySelector('input[type="text"]');
+    const phoneInput = form.querySelector('input[type="tel"]');
+    const emailInput = form.querySelector('input[type="email"]');
+    const messageInput = form.querySelector("textarea");
+
+    const fullName = nameInput?.value?.trim() || "";
+    const phone = phoneInput?.value?.trim() || "";
+    const email = emailInput?.value?.trim() || "";
+    const message = messageInput?.value?.trim() || "";
+
+    const payload = {
+        _subject: `New Direct Inquiry from ${fullName || "Website Visitor"}`,
+        form_type: "Direct Contact Inquiry",
+        full_name: fullName,
+        phone,
+        email,
+        message
+    };
+
+    setSubmitButtonLoading(form, true, "Sending Message...");
+
+    try {
+        await submitToFormspree(payload);
+
+        const modalHtml = `
+            <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
+                <i class="fa-solid fa-paper-plane"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-navy-900">Message Received</h3>
+            <p class="text-xs text-slate-500">Thank you for contacting The Gill Team.</p>
+            <p class="text-xs text-slate-600 leading-relaxed my-3">
+                Your inquiry has been sent to our team. One of our senior agents will reach out shortly, or you can call us directly at <strong>(209) 555-0199</strong>.
+            </p>
+        `;
+        showModal(modalHtml);
+        form.reset();
+    } catch (err) {
+        showSubmissionErrorModal(err.message);
+    } finally {
+        setSubmitButtonLoading(form, false);
+    }
+}
+
+// ------------------------------------------
+// 9. Local Market Insight Modal
+// ------------------------------------------
+function openCityInsight(city, price, days, sqft, trend) {
     const modalHtml = `
-        <div class="w-12 h-12 bg-navy-900 text-gold-400 rounded-xl flex items-center justify-center mx-auto text-xl mb-2">
+        <div class="w-12 h-12 bg-navy-950 text-gold-400 rounded-xl flex items-center justify-center mx-auto text-xl mb-2">
             <i class="fa-solid fa-building-user"></i>
         </div>
-        <h3 class="font-serif text-2xl font-bold text-navy-900">${city} Market Breakdown</h3>
-        <p class="text-xs text-slate-500">Latest 30-Day Real Estate Snapshot</p>
+        <h3 class="font-serif text-2xl font-bold text-navy-900">${city} Market Insight</h3>
+        <p class="text-xs text-slate-500">30-Day Real Estate Snapshot</p>
         
         <div class="grid grid-cols-2 gap-3 my-4 text-left">
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
@@ -142,45 +387,68 @@ function openCityInsight(city, price, days, trend) {
                 <p class="font-bold text-navy-900 text-base">${price}</p>
             </div>
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                <span class="text-[10px] text-slate-400 uppercase font-bold">Market Velocity</span>
+                <span class="text-[10px] text-slate-400 uppercase font-bold">Days on Market</span>
                 <p class="font-bold text-navy-900 text-base">${days}</p>
             </div>
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                <span class="text-[10px] text-slate-400 uppercase font-bold">YoY Appreciation</span>
-                <p class="font-bold text-emerald-600 text-base">${trend}</p>
+                <span class="text-[10px] text-slate-400 uppercase font-bold">Price / SqFt</span>
+                <p class="font-bold text-navy-900 text-base">${sqft}</p>
             </div>
             <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                <span class="text-[10px] text-slate-400 uppercase font-bold">List-to-Sale Ratio</span>
-                <p class="font-bold text-navy-900 text-base">99.8%</p>
+                <span class="text-[10px] text-slate-400 uppercase font-bold">YoY Growth</span>
+                <p class="font-bold text-emerald-600 text-base">${trend}</p>
             </div>
         </div>
         <p class="text-xs text-slate-600 leading-relaxed">
-            Thinking of buying or selling in <strong>${city}</strong>? Get a full customized neighborhood report delivered to your inbox.
+            Thinking of buying or selling in <strong>${city}</strong>? Request a custom neighborhood report tailored to your neighborhood.
         </p>
     `;
     showModal(modalHtml);
 }
 
-// Mortgage Calculator Logic
+// ------------------------------------------
+// 10. Mortgage & Equity Savings Calculator
+// ------------------------------------------
 function syncExtraPayment(value) {
-    document.getElementById('calc-extra-display').innerText = '$' + parseInt(value).toLocaleString();
+    const displayEl = document.getElementById("calc-extra-display");
+    if (displayEl) {
+        displayEl.innerText = "$" + parseInt(value || 0, 10).toLocaleString();
+    }
     calculateMortgageSavings();
 }
 
 function calculateMortgageSavings() {
-    const homeValue = parseFloat(document.getElementById('calc-home-value').value) || 0;
-    const balance = parseFloat(document.getElementById('calc-loan-balance').value) || 0;
-    const annualRate = parseFloat(document.getElementById('calc-rate').value) || 0;
-    const years = parseInt(document.getElementById('calc-term').value) || 30;
-    const extraPayment = parseFloat(document.getElementById('calc-extra-slider').value) || 0;
+    const homeValueInput = document.getElementById("calc-home-value");
+    const downPaymentInput = document.getElementById("calc-down-payment");
+    const loanBalanceInput = document.getElementById("calc-loan-balance");
+    const rateInput = document.getElementById("calc-rate");
+    const termInput = document.getElementById("calc-term");
+    const extraSliderInput = document.getElementById("calc-extra-slider");
+
+    if (!rateInput || !termInput || !extraSliderInput) return;
+
+    let balance = 0;
+    if (loanBalanceInput) {
+        balance = Math.max(0, parseFloat(loanBalanceInput.value) || 0);
+    } else {
+        const homeValue = parseFloat(homeValueInput?.value) || 0;
+        const downPayment = parseFloat(downPaymentInput?.value) || 0;
+        balance = Math.max(0, homeValue - downPayment);
+    }
+
+    const annualRate = parseFloat(rateInput.value) || 0;
+    const years = parseInt(termInput.value, 10) || 30;
+    const extraPayment = Math.max(0, parseFloat(extraSliderInput.value) || 0);
 
     if (balance <= 0 || annualRate <= 0) return;
 
-    const monthlyRate = (annualRate / 100) / 12;
+    const monthlyRate = annualRate / 100 / 12;
     const totalMonthsStd = years * 12;
 
-    const stdMonthlyPayment = balance * (monthlyRate * Math.pow(1 + monthlyRate, totalMonthsStd)) / (Math.pow(1 + monthlyRate, totalMonthsStd) - 1);
-    const stdTotalInterest = (stdMonthlyPayment * totalMonthsStd) - balance;
+    const stdMonthlyPayment =
+        (balance * (monthlyRate * Math.pow(1 + monthlyRate, totalMonthsStd))) /
+        (Math.pow(1 + monthlyRate, totalMonthsStd) - 1);
+    const stdTotalInterest = stdMonthlyPayment * totalMonthsStd - balance;
 
     let currentBalance = balance;
     let accMonths = 0;
@@ -191,6 +459,9 @@ function calculateMortgageSavings() {
         const interestForMonth = currentBalance * monthlyRate;
         let principalForMonth = accMonthlyPayment - interestForMonth;
 
+        if (principalForMonth <= 0) {
+            break;
+        }
         if (currentBalance < principalForMonth) {
             principalForMonth = currentBalance;
         }
@@ -201,38 +472,65 @@ function calculateMortgageSavings() {
     }
 
     const interestSaved = Math.max(0, stdTotalInterest - accTotalInterest);
-    const monthsSaved = totalMonthsStd - accMonths;
+    const monthsSaved = Math.max(0, totalMonthsStd - accMonths);
     const yearsSavedInt = Math.floor(monthsSaved / 12);
     const remMonthsSaved = monthsSaved % 12;
 
-    document.getElementById('calc-interest-saved-display').innerText = '$' + Math.round(interestSaved).toLocaleString();
-    
-    if (monthsSaved > 0) {
-        document.getElementById('calc-years-saved-display').innerText = `${yearsSavedInt} Yrs & ${remMonthsSaved} Mos`;
-    } else {
-        document.getElementById('calc-years-saved-display').innerText = `0 Years`;
+    const interestSavedEl = document.getElementById("calc-interest-saved-display");
+    const yearsSavedEl = document.getElementById("calc-years-saved-display");
+    const stdMonthlyEl = document.getElementById("calc-std-monthly");
+    const accMonthlyEl = document.getElementById("calc-acc-monthly");
+    const stdTermLabelEl = document.getElementById("calc-std-term-label");
+    const accTermLabelEl = document.getElementById("calc-acc-term-label");
+    const accBarEl = document.getElementById("calc-acc-bar");
+
+    if (interestSavedEl) {
+        interestSavedEl.innerText = "$" + Math.round(interestSaved).toLocaleString();
     }
 
-    document.getElementById('calc-std-monthly').innerText = '$' + Math.round(stdMonthlyPayment).toLocaleString();
-    document.getElementById('calc-acc-monthly').innerText = '$' + Math.round(accMonthlyPayment).toLocaleString();
+    if (yearsSavedEl) {
+        if (monthsSaved > 0) {
+            yearsSavedEl.innerText = `${yearsSavedInt} Yrs & ${remMonthsSaved} Mos`;
+        } else {
+            yearsSavedEl.innerText = "0 Years";
+        }
+    }
 
-    document.getElementById('calc-std-term-label').innerText = `${years.toFixed(1)} Years`;
-    document.getElementById('calc-acc-term-label').innerText = `${(accMonths / 12).toFixed(1)} Years`;
+    if (stdMonthlyEl) {
+        stdMonthlyEl.innerText = "$" + Math.round(stdMonthlyPayment).toLocaleString();
+    }
+    if (accMonthlyEl) {
+        accMonthlyEl.innerText = "$" + Math.round(accMonthlyPayment).toLocaleString();
+    }
 
-    const percentWidth = Math.min(100, Math.max(15, (accMonths / totalMonthsStd) * 100));
-    document.getElementById('calc-acc-bar').style.width = percentWidth + '%';
+    if (stdTermLabelEl) {
+        stdTermLabelEl.innerText = `${years.toFixed(1)} Years`;
+    }
+    if (accTermLabelEl) {
+        accTermLabelEl.innerText = `${(accMonths / 12).toFixed(1)} Years`;
+    }
+
+    if (accBarEl) {
+        const percentWidth = Math.min(100, Math.max(15, (accMonths / totalMonthsStd) * 100));
+        accBarEl.style.width = percentWidth + "%";
+    }
 }
 
+// ------------------------------------------
+// 11. Mortgage & Equity Consultation Modal
+// ------------------------------------------
 function openEquityConsultationModal() {
-    const savedText = document.getElementById('calc-interest-saved-display').innerText;
-    const timeSavedText = document.getElementById('calc-years-saved-display').innerText;
+    const savedText =
+        document.getElementById("calc-interest-saved-display")?.innerText || "$0";
+    const timeSavedText =
+        document.getElementById("calc-years-saved-display")?.innerText || "0 Years";
 
     const modalHtml = `
         <div class="w-12 h-12 bg-gold-100 text-gold-600 rounded-xl flex items-center justify-center mx-auto text-xl mb-2">
             <i class="fa-solid fa-chart-line"></i>
         </div>
-        <h3 class="font-serif text-2xl font-bold text-navy-900">Custom Equity & Refinance Analysis</h3>
-        <p class="text-xs text-slate-500">Lock in your calculated savings of <strong>${savedText}</strong></p>
+        <h3 class="font-serif text-2xl font-bold text-navy-900">Pre-Approval & Rate Strategy</h3>
+        <p class="text-xs text-slate-500">Lock in your calculated savings of <strong>${savedText}</strong> (${timeSavedText})</p>
 
         <form id="calculator-lead-form" onsubmit="handleCalculatorLeadSubmit(event)" class="space-y-3 text-left mt-4">
             <div>
@@ -258,18 +556,63 @@ function openEquityConsultationModal() {
     showModal(modalHtml);
 }
 
-function handleCalculatorLeadSubmit(event) {
+async function handleCalculatorLeadSubmit(event) {
     event.preventDefault();
-    const modalHtml = `
-        <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
-            <i class="fa-solid fa-check"></i>
-        </div>
-        <h3 class="font-serif text-2xl font-bold text-navy-900">Strategy Session Booked!</h3>
-        <p class="text-xs text-slate-500">Thank you for requesting an equity strategy review.</p>
-    `;
-    showModal(modalHtml);
+    const form = event.target;
+
+    const nameInput = form.querySelector('input[type="text"]');
+    const phoneInput = form.querySelector('input[type="tel"]');
+    const emailInput = form.querySelector('input[type="email"]');
+
+    const homeValue = document.getElementById("calc-home-value")?.value || "";
+    const downPayment = document.getElementById("calc-down-payment")?.value || "";
+    const loanBalance = document.getElementById("calc-loan-balance")?.value || "";
+    const interestRate = document.getElementById("calc-rate")?.value || "";
+    const termYears = document.getElementById("calc-term")?.value || "";
+    const extraMonthly = document.getElementById("calc-extra-slider")?.value || "0";
+    const estimatedInterestSaved =
+        document.getElementById("calc-interest-saved-display")?.innerText || "";
+    const estimatedTimeSaved =
+        document.getElementById("calc-years-saved-display")?.innerText || "";
+
+    const payload = {
+        _subject: `New Equity & Mortgage Strategy Request (${estimatedInterestSaved})`,
+        form_type: "Mortgage & Equity Savings Consultation",
+        full_name: nameInput?.value?.trim() || "",
+        phone: phoneInput?.value?.trim() || "",
+        email: emailInput?.value?.trim() || "",
+        home_value: homeValue,
+        down_payment: downPayment,
+        loan_balance: loanBalance,
+        interest_rate_pct: interestRate,
+        loan_term_years: termYears,
+        extra_monthly_principal: extraMonthly,
+        estimated_interest_saved: estimatedInterestSaved,
+        estimated_time_saved: estimatedTimeSaved
+    };
+
+    setSubmitButtonLoading(form, true, "Scheduling...");
+
+    try {
+        await submitToFormspree(payload);
+
+        const modalHtml = `
+            <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-navy-900">Strategy Session Scheduled!</h3>
+            <p class="text-xs text-slate-500">Your details and mortgage savings scenario have been sent to The Gill Team.</p>
+        `;
+        showModal(modalHtml);
+        form.reset();
+    } catch (err) {
+        showSubmissionErrorModal(err.message);
+    } finally {
+        setSubmitButtonLoading(form, false);
+    }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+// Initialize calculator on load
+window.addEventListener("DOMContentLoaded", () => {
     calculateMortgageSavings();
 });
