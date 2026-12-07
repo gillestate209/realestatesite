@@ -5,7 +5,7 @@
 // ==========================================
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpprzepw";
-const RENTCAST_API_KEY = "YOUR_RENTCAST_API_KEY"; // Replace with your key from rentcast.io/api
+const RENTCAST_API_KEY = "wSHw7yHndyR8QGJb9a9HuW5Il8XV5u"; // Replace with your key from rentcast.io/api
 
 // ------------------------------------------
 // 1. Mobile Navigation & Smooth Scrolling
