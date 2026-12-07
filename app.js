@@ -6,7 +6,7 @@
 // ==========================================
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpprzepw";
-const RENTCAST_API_KEY = "wSHw7yHndyR8QGJb9a9HuW5Il8XV5u"; // Replace with your RentCast API key
+const RENTCAST_API_KEY = "9da6eed5e6b14b91bdc54d045ec77c33"; // Replace with your RentCast API key
 const MARKET_FEED_URL = "./market-data.json"; // Hosted JSON feed for dynamic Market Hub cards
 
 // 2026 Central Valley fallback market data used when MARKET_FEED_URL is unavailable or invalid
