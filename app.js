@@ -6,6 +6,7 @@
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpprzepw";
 const RENTCAST_API_KEY = "wSHw7yHndyR8QGJb9a9HuW5Il8XV5u"; // Replace with your key from rentcast.io/api
+const MARKET_FEED_URL = "./market-data.json";
 
 // ------------------------------------------
 // 1. Mobile Navigation & Smooth Scrolling
