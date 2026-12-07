@@ -1,9 +1,11 @@
 // ==========================================
-// THE GILL TEAM - APPLICATION LOGIC & FORMSPREE
-// Endpoint: https://formspree.io/f/xpprzepw
+// THE GILL TEAM - APPLICATION LOGIC & INTEGRATIONS
+// Formspree Endpoint: https://formspree.io/f/xpprzepw
+// RentCast AVM API: https://api.rentcast.io/v1/avm/value
 // ==========================================
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpprzepw";
+const RENTCAST_API_KEY = "YOUR_RENTCAST_API_KEY"; // Replace with your key from rentcast.io/api
 
 // ------------------------------------------
 // 1. Mobile Navigation & Smooth Scrolling
@@ -39,7 +41,6 @@ mobileNavLinks.forEach((link) => {
     });
 });
 
-// Smooth scroll helper for anchor links while accounting for fixed header offset
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
         const targetId = this.getAttribute("href");
@@ -145,8 +146,10 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ------------------------------------------
-// 5. Formspree Submission Helper
+// 5. External API Services (Formspree & RentCast)
 // ------------------------------------------
+
+// Formspree Lead Submission Helper
 async function submitToFormspree(payload) {
     const response = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
@@ -165,6 +168,39 @@ async function submitToFormspree(payload) {
         throw new Error(message);
     }
     return data;
+}
+
+// RentCast Automated Property Valuation API Call
+async function fetchRentCastValuation(address, bedrooms, bathrooms) {
+    if (!RENTCAST_API_KEY || RENTCAST_API_KEY === "YOUR_RENTCAST_API_KEY") {
+        console.warn("RentCast API key not set. Skipping live API fetch.");
+        return null;
+    }
+
+    try {
+        let apiUrl = `https://api.rentcast.io/v1/avm/value?address=${encodeURIComponent(address)}`;
+        if (bedrooms) apiUrl += `&bedrooms=${encodeURIComponent(bedrooms)}`;
+        if (bathrooms) apiUrl += `&bathrooms=${encodeURIComponent(bathrooms)}`;
+
+        const response = await fetch(apiUrl, {
+            method: "GET",
+            headers: {
+                "Accept": "application/json",
+                "X-Api-Key": RENTCAST_API_KEY
+            }
+        });
+
+        if (!response.ok) {
+            console.warn(`RentCast API returned status ${response.status}`);
+            return null;
+        }
+
+        const data = await response.json();
+        return data; // Returns object: { price, priceRangeLow, priceRangeHigh, sqft, ... }
+    } catch (err) {
+        console.error("RentCast valuation API error:", err);
+        return null;
+    }
 }
 
 function setSubmitButtonLoading(formElement, isLoading, loadingText = "Submitting...") {
@@ -198,7 +234,7 @@ function showSubmissionErrorModal(errorMessage) {
 }
 
 // ------------------------------------------
-// 6. Tab A: Home Valuation Form Handler
+// 6. Tab A: Home Valuation Form Handler (With Live RentCast Integration)
 // ------------------------------------------
 async function handleValuationSubmit(event) {
     event.preventDefault();
@@ -213,12 +249,30 @@ async function handleValuationSubmit(event) {
     const address = addressInput?.value?.trim() || "";
     const bedrooms = selects[0]?.value || "";
     const bathrooms = selects[1]?.value || "";
-    const fullName =
-        textInputs.length > 1
-            ? textInputs[textInputs.length - 1]?.value?.trim() || ""
-            : "";
+    const fullName = textInputs.length > 1 ? textInputs[textInputs.length - 1]?.value?.trim() || "" : "";
     const email = emailInput?.value?.trim() || "";
     const phone = phoneInput?.value?.trim() || "";
+
+    setSubmitButtonLoading(form, true, "Calculating Valuation...");
+
+    // Fetch dynamic live estimate from RentCast API
+    const liveEstimate = await fetchRentCastValuation(address, bedrooms, bathrooms);
+
+    let estDisplay = "";
+    let lowDisplay = "";
+    let highDisplay = "";
+    let valuationSource = "Manual Broker CMA Pending";
+
+    if (liveEstimate && liveEstimate.price) {
+        const price = Math.round(liveEstimate.price);
+        const low = Math.round(liveEstimate.priceRangeLow || price * 0.95);
+        const high = Math.round(liveEstimate.priceRangeHigh || price * 1.05);
+
+        estDisplay = `$${price.toLocaleString()}`;
+        lowDisplay = `$${low.toLocaleString()}`;
+        highDisplay = `$${high.toLocaleString()}`;
+        valuationSource = "RentCast Automated Valuation Model";
+    }
 
     const payload = {
         _subject: `New Home Valuation Lead: ${address || "Central Valley"}`,
@@ -228,31 +282,45 @@ async function handleValuationSubmit(event) {
         bathrooms,
         full_name: fullName,
         email,
-        phone
+        phone,
+        rentcast_estimated_value: estDisplay || "API key pending / Manual valuation required",
+        rentcast_value_range: lowDisplay && highDisplay ? `${lowDisplay} - ${highDisplay}` : "N/A",
+        valuation_source: valuationSource
     };
-
-    setSubmitButtonLoading(form, true, "Sending Valuation...");
 
     try {
         await submitToFormspree(payload);
 
-        const estLow = 620000;
-        const estHigh = 655000;
+        let valuationCardHtml = "";
+        if (estDisplay) {
+            valuationCardHtml = `
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl my-3">
+                    <span class="text-[10px] text-slate-500 block uppercase font-bold tracking-wider">Estimated Market Value (RentCast AVM)</span>
+                    <span class="text-3xl font-serif font-bold text-gold-600 block my-1">${estDisplay}</span>
+                    <span class="text-xs text-slate-500">Valuation Range: <strong>${lowDisplay} - ${highDisplay}</strong></span>
+                </div>
+            `;
+        } else {
+            valuationCardHtml = `
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl my-3">
+                    <span class="text-xs font-bold text-navy-900 block mb-1">Custom Broker CMA Analysis Initiated</span>
+                    <p class="text-xs text-slate-500">We are preparing a custom neighborhood sold report for <strong>${address}</strong>.</p>
+                </div>
+            `;
+        }
 
         const modalHtml = `
             <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
                 <i class="fa-solid fa-calculator"></i>
             </div>
-            <h3 class="font-serif text-2xl font-bold text-navy-900">Valuation Analysis Generated!</h3>
-            <p class="text-xs text-slate-500">Neighborhood sold analysis for <strong>${address || "your property"}</strong>:</p>
-            <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl my-3">
-                <span class="text-xs text-slate-500 block uppercase font-bold tracking-wider">Estimated Property Value</span>
-                <span class="text-2xl font-serif font-bold text-gold-600">$${estLow.toLocaleString()} - $${estHigh.toLocaleString()}</span>
-            </div>
+            <h3 class="font-serif text-2xl font-bold text-navy-900">Valuation Request Received!</h3>
+            <p class="text-xs text-slate-500">Property report generated for <strong>${address || "your property"}</strong>:</p>
+            ${valuationCardHtml}
             <p class="text-xs text-slate-600 leading-relaxed">
-                Your valuation request has been sent to The Gill Team. A detailed Comparative Market Analysis (CMA) report will be delivered to <strong>${email}</strong>.
+                A full licensed Comparative Market Analysis (CMA) report with active and recent neighborhood sales will be delivered to <strong>${email}</strong> by The Gill Team.
             </p>
         `;
+
         showModal(modalHtml);
         form.reset();
     } catch (err) {
