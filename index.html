@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gill Team | Central Valley Real Estate & Home Valuations</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                            950: '#0A192F',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#D4AF37',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F59E0B 0%, #D4AF37 50%, #B45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(10, 25, 47, 0.94), rgba(15, 23, 42, 0.82)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A192F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D97706;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-navy-950 flex items-center justify-center border border-gold-500/40 group-hover:border-gold-500 transition-colors shadow-md">
+                        <i class="fa-solid fa-house-chimney text-gold-500 text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl font-bold tracking-tight text-navy-900 group-hover:text-gold-600 transition-colors">THE GILL TEAM</span>
+                        <span class="text-[10px] tracking-widest uppercase text-slate-500 font-semibold -mt-1">Central Valley Real Estate</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#valuation-section" class="hover:text-gold-600 transition-colors py-1">Home Valuation</a>
+                    <a href="#valuation-section" onclick="switchTab('offmarket')" class="hover:text-gold-600 transition-colors py-1">Off-Market Deals</a>
+                    <a href="#market-hub" class="hover:text-gold-600 transition-colors py-1">Market Hub</a>
+                    <a href="#calculator" class="hover:text-gold-600 transition-colors py-1">Savings Calculator</a>
+                    <a href="#testimonials" class="hover:text-gold-600 transition-colors py-1">Testimonials</a>
+                    <a href="#contact" class="hover:text-gold-600 transition-colors py-1">Contact</a>
+                </nav>
+
+                <!-- Phone CTA Button -->
+                <div class="hidden sm:flex items-center space-x-4">
+                    <a href="tel:2095550199" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-navy-950 hover:bg-navy-900 text-white font-medium text-sm shadow-md border border-gold-500/30 transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-phone text-gold-400 text-xs"></i>
+                        <span>(209) 555-0199</span>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex lg:hidden">
+                    <button type="button" id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 focus:outline-none" aria-label="Toggle menu">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div class="hidden lg:hidden border-t border-slate-100 bg-white shadow-xl" id="mobile-menu">
+            <div class="px-4 pt-3 pb-6 space-y-3 font-medium text-slate-700">
+                <a href="#valuation-section" onclick="switchTab('valuation')" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Home Valuation</a>
+                <a href="#valuation-section" onclick="switchTab('offmarket')" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">VIP Off-Market Buyer List</a>
+                <a href="#market-hub" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Central Valley Market Hub</a>
+                <a href="#calculator" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Mortgage Calculator</a>
+                <a href="#testimonials" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Client Reviews</a>
+                <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Direct Contact</a>
+                <div class="pt-2">
+                    <a href="tel:2095550199" class="flex items-center justify-center space-x-2 w-full py-3 rounded-xl bg-navy-950 text-white font-semibold text-center shadow">
+                        <i class="fa-solid fa-phone text-gold-400"></i>
+                        <span>Call (209) 555-0199</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION WITH DUAL TAB FORM -->
+    <section class="hero-bg pt-32 pb-20 lg:pt-40 lg:pb-32 min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-50 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Headline & Value Proposition -->
+                <div class="lg:col-span-6 text-white space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-award"></i>
+                        <span>#1 Rated Central Valley Real Estate Specialists</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+                        Find Your Central Valley <span class="gold-gradient-text">Home Value</span> or Next Investment
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Hyper-local market analytics, targeted buyer networks, and exclusive off-market properties across 
+                        <strong class="text-white font-semibold">Manteca, Tracy, Ripon, Lathrop, and Modesto</strong>.
+                    </p>
+
+                    <!-- Trust Stats Counter Grid -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-700/60 max-w-lg">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">$250M+</p>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider mt-0.5">Volume Sold</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">14 Days</p>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider mt-0.5">Avg Days on Market</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">99.4%</p>
+                            <p class="text-xs text-slate-400 uppercase tracking-wider mt-0.5">List-To-Sale Ratio</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dual-Tab Lead Capture Form Card -->
+                <div class="lg:col-span-6" id="valuation-section">
+                    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                        
+                        <!-- Dual Navigation Tabs -->
+                        <div class="grid grid-cols-2 bg-slate-100 p-1.5 rounded-t-3xl border-b border-slate-200">
+                            <button type="button" id="tab-valuation-btn" onclick="switchTab('valuation')" class="py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-navy-900 bg-white shadow-sm flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-chart-line text-gold-600"></i>
+                                <span>What's My Home Worth?</span>
+                            </button>
+                            <button type="button" id="tab-offmarket-btn" onclick="switchTab('offmarket')" class="py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-slate-600 hover:text-navy-900 flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-key text-slate-400"></i>
+                                <span>Join Off-Market Buyer List</span>
+                            </button>
+                        </div>
+
+                        <!-- TAB CONTENT A: Home Valuation Form -->
+                        <div id="tab-valuation-content" class="p-6 sm:p-8 space-y-4">
+                            <div class="mb-2">
+                                <h3 class="text-xl font-bold text-navy-900">Get an Instant Comparative Market Analysis</h3>
+                                <p class="text-xs text-slate-500 mt-1">Receive an accurate valuation based on recent sold homes near you.</p>
+                            </div>
+
+                            <form id="valuation-form" onsubmit="handleValuationSubmit(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Property Address *</label>
+                                    <div class="relative">
+                                        <i class="fa-solid fa-location-dot absolute left-3.5 top-3.5 text-slate-400"></i>
+                                        <input type="text" id="val-address" required placeholder="e.g. 1425 Main St, Tracy, CA 95376" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Bedrooms</label>
+                                        <select class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                                            <option value="2">2 Beds</option>
+                                            <option value="3" selected>3 Beds</option>
+                                            <option value="4">4 Beds</option>
+                                            <option value="5+">5+ Beds</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Bathrooms</label>
+                                        <select class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                                            <option value="1.5">1.5 Baths</option>
+                                            <option value="2" selected>2 Baths</option>
+                                            <option value="2.5">2.5 Baths</option>
+                                            <option value="3+">3+ Baths</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Full Name *</label>
+                                    <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Email Address *</label>
+                                        <input type="email" required placeholder="john@example.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone Number *</label>
+                                        <input type="tel" required placeholder="(209) 000-0000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="w-full mt-2 py-4 px-6 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-bold rounded-xl shadow-lg shadow-gold-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-sm sm:text-base">
+                                    <span>Get Instant Valuation Estimate</span>
+                                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                                </button>
+                                
+                                <p class="text-[11px] text-center text-slate-400 mt-2">
+                                    <i class="fa-solid fa-lock text-[10px] mr-1"></i> Your information is 100% secure. No spam, ever.
+                                </p>
+                            </form>
+                        </div>
+
+                        <!-- TAB CONTENT B: Off-Market Buyer Form -->
+                        <div id="tab-offmarket-content" class="p-6 sm:p-8 space-y-4 hidden">
+                            <div class="mb-2">
+                                <h3 class="text-xl font-bold text-navy-900">Access Exclusive Off-Market Deals</h3>
+                                <p class="text-xs text-slate-500 mt-1">Get priority notification on pocket listings before they hit MLS.</p>
+                            </div>
+
+                            <form id="offmarket-form" onsubmit="handleOffMarketSubmit(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Target City *</label>
+                                        <select class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                                            <option value="Manteca">Manteca</option>
+                                            <option value="Tracy" selected>Tracy</option>
+                                            <option value="Ripon">Ripon</option>
+                                            <option value="Lathrop">Lathrop</option>
+                                            <option value="Modesto">Modesto</option>
+                                            <option value="All Central Valley">All Central Valley</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Budget Range *</label>
+                                        <select class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                                            <option value="$400k - $600k">$400,000 - $600,000</option>
+                                            <option value="$600k - $800k" selected>$600,000 - $800,000</option>
+                                            <option value="$800k - $1M">$800,000 - $1,000,000</option>
+                                            <option value="$1M+">$1,000,000+</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Preferred Property Type</label>
+                                    <select class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                                        <option value="Single Family Home">Single Family Residence</option>
+                                        <option value="Multi-Family">Multi-Family / Duplex</option>
+                                        <option value="Investment / Fixer">Investment Property</option>
+                                        <option value="New Construction">New Construction</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Full Name *</label>
+                                    <input type="text" required placeholder="Jane Smith" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Email Address *</label>
+                                        <input type="email" required placeholder="jane@example.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone Number *</label>
+                                        <input type="tel" required placeholder="(209) 000-0000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="w-full mt-2 py-4 px-6 bg-navy-950 hover:bg-navy-900 text-white font-bold rounded-xl shadow-lg border border-gold-500/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-sm sm:text-base">
+                                    <i class="fa-solid fa-bolt text-gold-400"></i>
+                                    <span>Get VIP Access to Off-Market Deals</span>
+                                </button>
+                                
+                                <p class="text-[11px] text-center text-slate-400 mt-2">
+                                    <i class="fa-solid fa-shield-halved text-[10px] mr-1"></i> VIP members receive instant alerts for unlisted seller leads.
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCAL MARKET HUB SECTION -->
+    <section id="market-hub" class="py-24 bg-white relative border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="text-gold-600 font-bold text-xs uppercase tracking-widest bg-gold-50 px-3 py-1 rounded-full border border-gold-200">Live Central Valley Analytics</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Local Real Estate Market Hub</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Real-time market metrics across key Central Valley communities to help you make informed buying or selling decisions.
+                </p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-10" id="market-filter-bar">
+                <button onclick="filterMarketCards('all')" class="market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-navy-950 text-white shadow-sm" data-city="all">All Cities</button>
+                <button onclick="filterMarketCards('Tracy')" class="market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-city="Tracy">Tracy</button>
+                <button onclick="filterMarketCards('Manteca')" class="market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-city="Manteca">Manteca</button>
+                <button onclick="filterMarketCards('Lathrop')" class="market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-city="Lathrop">Lathrop</button>
+                <button onclick="filterMarketCards('Ripon')" class="market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-city="Ripon">Ripon</button>
+                <button onclick="filterMarketCards('Modesto')" class="market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-city="Modesto">Modesto</button>
+            </div>
+
+            <!-- Market Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="market-cards-container">
+                
+                <!-- Tracy Card -->
+                <div class="market-card bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-gold-500/50 hover:shadow-xl transition-all duration-300 group" data-city="Tracy">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-navy-900">Tracy</h3>
+                            <p class="text-xs text-slate-500">San Joaquin County</p>
+                        </div>
+                        <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 font-semibold text-xs rounded-full flex items-center space-x-1">
+                            <i class="fa-solid fa-arrow-trend-up text-[10px]"></i>
+                            <span>+4.1% YoY</span>
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-4">
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Median Price</span>
+                            <span class="font-bold text-navy-900 text-base">$745,000</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Avg DOM</span>
+                            <span class="font-bold text-slate-700 text-base">19 Days</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Price / SqFt</span>
+                            <span class="font-bold text-slate-700 text-base">$385</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">List-to-Sale</span>
+                            <span class="font-bold text-slate-700 text-base">100.2%</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openCityInsight('Tracy', '$745,000', '19 Days', '$385', '+4.1%')" class="w-full mt-6 py-2.5 px-4 bg-white border border-slate-300 rounded-xl text-xs font-bold text-navy-900 group-hover:bg-navy-950 group-hover:text-white group-hover:border-navy-950 transition-all">
+                        View Full Tracy Report
+                    </button>
+                </div>
+
+                <!-- Manteca Card -->
+                <div class="market-card bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-gold-500/50 hover:shadow-xl transition-all duration-300 group" data-city="Manteca">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-navy-900">Manteca</h3>
+                            <p class="text-xs text-slate-500">San Joaquin County</p>
+                        </div>
+                        <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 font-semibold text-xs rounded-full flex items-center space-x-1">
+                            <i class="fa-solid fa-arrow-trend-up text-[10px]"></i>
+                            <span>+3.2% YoY</span>
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-4">
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Median Price</span>
+                            <span class="font-bold text-navy-900 text-base">$625,000</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Avg DOM</span>
+                            <span class="font-bold text-slate-700 text-base">24 Days</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Price / SqFt</span>
+                            <span class="font-bold text-slate-700 text-base">$330</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">List-to-Sale</span>
+                            <span class="font-bold text-slate-700 text-base">99.5%</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openCityInsight('Manteca', '$625,000', '24 Days', '$330', '+3.2%')" class="w-full mt-6 py-2.5 px-4 bg-white border border-slate-300 rounded-xl text-xs font-bold text-navy-900 group-hover:bg-navy-950 group-hover:text-white group-hover:border-navy-950 transition-all">
+                        View Full Manteca Report
+                    </button>
+                </div>
+
+                <!-- Lathrop Card -->
+                <div class="market-card bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-gold-500/50 hover:shadow-xl transition-all duration-300 group" data-city="Lathrop">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-navy-900">Lathrop</h3>
+                            <p class="text-xs text-slate-500">San Joaquin County</p>
+                        </div>
+                        <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 font-semibold text-xs rounded-full flex items-center space-x-1">
+                            <i class="fa-solid fa-arrow-trend-up text-[10px]"></i>
+                            <span>+5.0% YoY</span>
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-4">
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Median Price</span>
+                            <span class="font-bold text-navy-900 text-base">$695,000</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Avg DOM</span>
+                            <span class="font-bold text-slate-700 text-base">22 Days</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Price / SqFt</span>
+                            <span class="font-bold text-slate-700 text-base">$355</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">List-to-Sale</span>
+                            <span class="font-bold text-slate-700 text-base">99.8%</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openCityInsight('Lathrop', '$695,000', '22 Days', '$355', '+5.0%')" class="w-full mt-6 py-2.5 px-4 bg-white border border-slate-300 rounded-xl text-xs font-bold text-navy-900 group-hover:bg-navy-950 group-hover:text-white group-hover:border-navy-950 transition-all">
+                        View Full Lathrop Report
+                    </button>
+                </div>
+
+                <!-- Ripon Card -->
+                <div class="market-card bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-gold-500/50 hover:shadow-xl transition-all duration-300 group" data-city="Ripon">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-navy-900">Ripon</h3>
+                            <p class="text-xs text-slate-500">San Joaquin County</p>
+                        </div>
+                        <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 font-semibold text-xs rounded-full flex items-center space-x-1">
+                            <i class="fa-solid fa-arrow-trend-up text-[10px]"></i>
+                            <span>+4.8% YoY</span>
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-4">
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Median Price</span>
+                            <span class="font-bold text-navy-900 text-base">$780,000</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Avg DOM</span>
+                            <span class="font-bold text-slate-700 text-base">18 Days</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Price / SqFt</span>
+                            <span class="font-bold text-slate-700 text-base">$395</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">List-to-Sale</span>
+                            <span class="font-bold text-slate-700 text-base">100.5%</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openCityInsight('Ripon', '$780,000', '18 Days', '$395', '+4.8%')" class="w-full mt-6 py-2.5 px-4 bg-white border border-slate-300 rounded-xl text-xs font-bold text-navy-900 group-hover:bg-navy-950 group-hover:text-white group-hover:border-navy-950 transition-all">
+                        View Full Ripon Report
+                    </button>
+                </div>
+
+                <!-- Modesto Card -->
+                <div class="market-card bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-gold-500/50 hover:shadow-xl transition-all duration-300 group" data-city="Modesto">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-navy-900">Modesto</h3>
+                            <p class="text-xs text-slate-500">Stanislaus County</p>
+                        </div>
+                        <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 font-semibold text-xs rounded-full flex items-center space-x-1">
+                            <i class="fa-solid fa-arrow-trend-up text-[10px]"></i>
+                            <span>+2.8% YoY</span>
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-4">
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Median Price</span>
+                            <span class="font-bold text-navy-900 text-base">$485,000</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Avg DOM</span>
+                            <span class="font-bold text-slate-700 text-base">28 Days</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Price / SqFt</span>
+                            <span class="font-bold text-slate-700 text-base">$275</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-100">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase block">List-to-Sale</span>
+                            <span class="font-bold text-slate-700 text-base">98.9%</span>
+                        </div>
+                    </div>
+
+                    <button onclick="openCityInsight('Modesto', '$485,000', '28 Days', '$275', '+2.8%')" class="w-full mt-6 py-2.5 px-4 bg-white border border-slate-300 rounded-xl text-xs font-bold text-navy-900 group-hover:bg-navy-950 group-hover:text-white group-hover:border-navy-950 transition-all">
+                        View Full Modesto Report
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MORTGAGE & EQUITY SAVINGS CALCULATOR SECTION -->
+    <section id="calculator" class="py-24 bg-navy-950 text-white relative overflow-hidden border-t border-slate-800">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-navy-800/40 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-gold-400 font-bold text-xs uppercase tracking-widest bg-gold-500/10 px-3.5 py-1 rounded-full border border-gold-500/20">
+                    <i class="fa-solid fa-calculator mr-1"></i> Interactive Financial Tool
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold">Mortgage & Equity Savings Calculator</h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Calculate how extra monthly principal payments trim down your interest total and shorten your loan amortization.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Inputs Control Panel -->
+                <div class="lg:col-span-6 bg-slate-900/90 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-2xl space-y-6">
+                    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                        <h3 class="font-serif text-xl font-bold text-white">Mortgage Parameters</h3>
+                        <span class="text-xs text-gold-400 font-semibold bg-gold-500/10 px-2.5 py-1 rounded-md border border-gold-500/20">Real-Time Logic</span>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Home Purchase Price ($)</label>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-3 text-slate-400 font-semibold text-sm">$</span>
+                                    <input type="number" id="calc-home-value" value="650000" step="10000" oninput="calculateMortgageSavings()" class="w-full pl-8 pr-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Down Payment ($)</label>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-3 text-slate-400 font-semibold text-sm">$</span>
+                                    <input type="number" id="calc-down-payment" value="130000" step="5000" oninput="calculateMortgageSavings()" class="w-full pl-8 pr-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Interest Rate (%)</label>
+                                <div class="relative">
+                                    <input type="number" id="calc-rate" value="6.5" step="0.125" min="1" max="15" oninput="calculateMortgageSavings()" class="w-full pl-4 pr-8 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                    <span class="absolute right-3.5 top-3 text-slate-400 font-semibold text-sm">%</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Loan Term</label>
+                                <select id="calc-term" onchange="calculateMortgageSavings()" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                    <option value="30" selected>30 Years Fixed</option>
+                                    <option value="15">15 Years Fixed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-800">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-xs font-bold uppercase tracking-wider text-gold-400 flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-bolt text-xs"></i>
+                                    <span>Extra Monthly Principal ($)</span>
+                                </label>
+                                <span class="font-mono text-sm font-bold text-gold-400 bg-gold-500/10 px-2.5 py-0.5 rounded-md border border-gold-500/20" id="calc-extra-display">$300</span>
+                            </div>
+
+                            <input type="range" id="calc-extra-slider" min="0" max="2000" step="25" value="300" oninput="syncExtraPayment(this.value)" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-gold-500">
+                            
+                            <div class="flex justify-between text-[11px] text-slate-500 mt-1.5">
+                                <span>$0 / mo</span>
+                                <span>$500 / mo</span>
+                                <span>$1,000 / mo</span>
+                                <span>$2,000 / mo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Savings Breakdown Output Card -->
+                <div class="lg:col-span-6 bg-gradient-to-br from-slate-900 to-navy-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-2xl flex flex-col justify-between space-y-8">
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-gold-500/10 via-gold-500/20 to-gold-500/10 border border-gold-500/30 rounded-2xl p-6 text-center">
+                            <span class="text-xs uppercase tracking-widest text-gold-400 font-bold block mb-1">Total Estimated Interest Saved</span>
+                            <span class="font-serif text-4xl sm:text-5xl font-extrabold text-white tracking-tight" id="calc-interest-saved-display">$128,450</span>
+                            
+                            <div class="inline-flex items-center space-x-2 mt-3 px-3 py-1 rounded-full bg-slate-950/80 border border-gold-500/30 text-xs text-slate-200">
+                                <i class="fa-solid fa-clock-rotate-left text-gold-400"></i>
+                                <span>Pay Off Home <strong class="text-gold-400 font-bold" id="calc-years-saved-display">6 Years & 4 Months</strong> Earlier</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800">
+                                <span class="text-[11px] text-slate-400 uppercase font-bold block">Standard Monthly (P&I)</span>
+                                <span class="font-serif text-xl sm:text-2xl font-bold text-slate-200" id="calc-std-monthly">$3,287</span>
+                            </div>
+                            <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800">
+                                <span class="text-[11px] text-gold-400 uppercase font-bold block">Accelerated Monthly</span>
+                                <span class="font-serif text-xl sm:text-2xl font-bold text-gold-400" id="calc-acc-monthly">$3,587</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 pt-2">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Payoff Timeline Comparison</span>
+                            
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs text-slate-400">
+                                    <span>Standard Payoff:</span>
+                                    <span class="font-bold text-white" id="calc-std-term-label">30.0 Years</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-slate-600 h-full rounded-full w-full"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs text-slate-300">
+                                    <span class="text-gold-400 font-semibold">Accelerated Payoff:</span>
+                                    <span class="font-bold text-gold-400" id="calc-acc-term-label">23.7 Years</span>
+                                </div>
+                                <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-gradient-to-r from-gold-500 to-gold-400 h-full rounded-full transition-all duration-500" id="calc-acc-bar" style="width: 79%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800">
+                        <button onclick="openEquityConsultationModal()" class="w-full py-4 px-6 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-bold rounded-xl shadow-lg shadow-gold-500/20 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-sm">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Lock In Your Rate / Get Pre-Approved</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-gold-600 font-bold text-xs uppercase tracking-widest bg-gold-50 px-3 py-1 rounded-full border border-gold-200">Verified Client Reviews</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">What Our Clients Say</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Read real experiences from homeowners and buyers across Manteca, Tracy, Lathrop, and Modesto.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-200/80 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-gold-500 text-sm space-x-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Verified Sale</span>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Sold $25k Over Asking in Tracy
+                        </span>
+                        <p class="text-slate-600 text-sm italic leading-relaxed">
+                            "The Gill Team guided us through every step of selling our home in Tracy. Their staging advice and targeted digital marketing brought multiple offers in just 4 days. We closed $25,000 over asking!"
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-navy-950 text-gold-400 font-bold flex items-center justify-center text-sm">MR</div>
+                        <div>
+                            <h4 class="font-bold text-navy-900 text-sm">Michael & Reena R.</h4>
+                            <p class="text-xs text-slate-400">Sellers in Tracy, CA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-200/80 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-gold-500 text-sm space-x-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Verified Buyer</span>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                            Bought Off-Market in Manteca
+                        </span>
+                        <p class="text-slate-600 text-sm italic leading-relaxed">
+                            "We were getting outbid on public listings for months. The Gill Team connected us to an off-market opportunity in Manteca that fit our exact budget. Smooth transaction with zero bidding stress!"
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-navy-950 text-gold-400 font-bold flex items-center justify-center text-sm">DS</div>
+                        <div>
+                            <h4 class="font-bold text-navy-900 text-sm">Davinder S.</h4>
+                            <p class="text-xs text-slate-400">Buyer in Manteca, CA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-lg transition-all duration-300 border border-slate-200/80 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-gold-500 text-sm space-x-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Relocation</span>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                            Bay Area to Lathrop Move
+                        </span>
+                        <p class="text-slate-600 text-sm italic leading-relaxed">
+                            "Relocating from the Bay Area to Lathrop was seamless thanks to The Gill Team. Their insights on master-planned communities and school districts made our decision effortless."
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100 flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-navy-950 text-gold-400 font-bold flex items-center justify-center text-sm">KP</div>
+                        <div>
+                            <h4 class="font-bold text-navy-900 text-sm">Karan & Priya P.</h4>
+                            <p class="text-xs text-slate-400">Buyers in Lathrop, CA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIRECT CONTACT & INQUIRY SECTION -->
+    <section id="contact" class="py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-navy-950 rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-gold-400 font-bold text-xs uppercase tracking-widest bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20">Get In Touch</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">Ready to Make Your Next Real Estate Move?</h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Whether you are selling, purchasing an investment property, or looking for your family's next home, our local specialists are here to guide you.
+                        </p>
+                        <div class="space-y-4 pt-4 text-sm text-slate-300">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-gold-400 flex-shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400">Direct Office Line</p>
+                                    <a href="tel:2095550199" class="font-bold text-white hover:text-gold-400 transition-colors">(209) 555-0199</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-white text-slate-800 p-6 sm:p-8 rounded-2xl shadow-xl">
+                        <h3 class="text-xl font-bold text-navy-900 mb-4">Send Us a Direct Message</h3>
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Your Name *</label>
+                                    <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Phone Number *</label>
+                                    <input type="tel" required placeholder="(209) 000-0000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Email Address *</label>
+                                <input type="email" required placeholder="john@example.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">How can we help you? *</label>
+                                <textarea rows="3" required placeholder="I am interested in selling my home in Manteca / buying in Tracy..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 px-6 bg-gold-600 hover:bg-gold-700 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2 text-sm sm:text-base">
+                                <span>Send Consultation Request</span>
+                                <i class="fa-solid fa-paper-plane text-sm"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 text-slate-400 pt-16 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-slate-800">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded bg-gold-500 flex items-center justify-center text-navy-950 font-bold">
+                            <i class="fa-solid fa-house-chimney text-sm"></i>
+                        </div>
+                        <span class="font-serif text-lg font-bold text-white tracking-tight">THE GILL TEAM</span>
+                    </div>
+                    <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+                        Premier real estate advisors specializing in residential sales, comparative valuations, and off-market investment opportunities across Northern California's Central Valley.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase text-white tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#valuation-section" onclick="switchTab('valuation')" class="hover:text-gold-400 transition-colors">Home Valuation</a></li>
+                        <li><a href="#valuation-section" onclick="switchTab('offmarket')" class="hover:text-gold-400 transition-colors">Off-Market Buyer List</a></li>
+                        <li><a href="#market-hub" class="hover:text-gold-400 transition-colors">Central Valley Market Hub</a></li>
+                        <li><a href="#calculator" class="hover:text-gold-400 transition-colors">Mortgage Savings Calculator</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase text-white tracking-wider mb-4">Coverage Areas</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><span>Tracy, CA</span></li>
+                        <li><span>Manteca, CA</span></li>
+                        <li><span>Lathrop, CA</span></li>
+                        <li><span>Ripon & Modesto, CA</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="space-y-4 text-[11px] text-slate-500 leading-relaxed">
+                <p>
+                    <strong class="text-slate-400">DRE Licensing & Brokerage Information:</strong> The Gill Team is a licensed real estate sales group under Central Valley Realty Brokerage. Real Estate Broker DRE License #01234567. Equal Housing Opportunity. All information provided is deemed reliable but is not guaranteed and should be independently verified.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-between items-center pt-4 border-t border-slate-900 text-[11px]">
+                    <p>&copy; 2026 The Gill Team. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LEAD CAPTURE MODAL BACKDROP -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 transform transition-all" id="modal-box">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-navy-900 p-2 rounded-full hover:bg-slate-100 transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="modal-content" class="text-center space-y-4"></div>
+            <div class="mt-6 pt-4 border-t border-slate-100">
+                <button onclick="closeModal()" class="w-full py-3 bg-navy-950 text-white font-bold rounded-xl hover:bg-navy-900 transition-colors text-sm">
+                    Close Window
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script Logic -->
+    <script>
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                }
+            });
+        }
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Hero Tab Switcher Logic
+        function switchTab(tab) {
+            const valuationBtn = document.getElementById('tab-valuation-btn');
+            const offmarketBtn = document.getElementById('tab-offmarket-btn');
+            const valuationContent = document.getElementById('tab-valuation-content');
+            const offmarketContent = document.getElementById('tab-offmarket-content');
+
+            if (tab === 'valuation') {
+                valuationBtn.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-navy-900 bg-white shadow-sm flex items-center justify-center space-x-2';
+                offmarketBtn.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-slate-600 hover:text-navy-900 flex items-center justify-center space-x-2';
+                
+                valuationContent.classList.remove('hidden');
+                offmarketContent.classList.add('hidden');
+            } else {
+                offmarketBtn.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-navy-900 bg-white shadow-sm flex items-center justify-center space-x-2';
+                valuationBtn.className = 'py-3.5 px-4 text-xs sm:text-sm font-bold rounded-2xl transition-all duration-200 text-slate-600 hover:text-navy-900 flex items-center justify-center space-x-2';
+                
+                offmarketContent.classList.remove('hidden');
+                valuationContent.classList.add('hidden');
+            }
+        }
+
+        // Market Hub Filtering
+        function filterMarketCards(city) {
+            const cards = document.querySelectorAll('.market-card');
+            const filterBtns = document.querySelectorAll('.market-filter-btn');
+
+            filterBtns.forEach(btn => {
+                if (btn.getAttribute('data-city') === city) {
+                    btn.className = 'market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-navy-950 text-white shadow-sm';
+                } else {
+                    btn.className = 'market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-slate-100 text-slate-600 hover:bg-slate-200';
+                }
+            });
+
+            cards.forEach(card => {
+                if (city === 'all' || card.getAttribute('data-city') === city) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Modal Control
+        function showModal(htmlContent) {
+            const backdrop = document.getElementById('modal-backdrop');
+            const container = document.getElementById('modal-content');
+            container.innerHTML = htmlContent;
+            backdrop.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            const backdrop = document.getElementById('modal-backdrop');
+            backdrop.classList.add('hidden');
+        }
+
+        document.getElementById('modal-backdrop')?.addEventListener('click', (e) => {
+            if (e.target.id === 'modal-backdrop') closeModal();
+        });
+
+        // Form Submission Handlers
+        function handleValuationSubmit(event) {
+            event.preventDefault();
+            const address = document.getElementById('val-address').value || 'your home';
+            const estLow = 620000;
+            const estHigh = 655000;
+
+            const modalHtml = `
+                <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900">Valuation Analysis Generated!</h3>
+                <p class="text-xs text-slate-500">Neighborhood sold analysis for <strong>${address}</strong>:</p>
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-2xl my-3">
+                    <span class="text-xs text-slate-500 block uppercase font-bold tracking-wider">Estimated Property Value</span>
+                    <span class="text-2xl font-serif font-bold text-gold-600">$${estLow.toLocaleString()} - $${estHigh.toLocaleString()}</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    A comprehensive multi-page Comparative Market Analysis (CMA) report has been emailed to you. Our specialist will reach out to discuss your strategy.
+                </p>
+            `;
+            showModal(modalHtml);
+            event.target.reset();
+        }
+
+        function handleOffMarketSubmit(event) {
+            event.preventDefault();
+            const modalHtml = `
+                <div class="w-14 h-14 bg-gold-100 text-gold-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900">VIP Off-Market Access Granted!</h3>
+                <p class="text-xs text-slate-500">Welcome to The Gill Team Exclusive Buyer Circle.</p>
+                <div class="p-4 bg-navy-950 text-white rounded-2xl my-3 text-left space-y-2">
+                    <div class="flex items-center space-x-2 text-gold-400 text-xs font-bold">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>Priority Alerts Activated</span>
+                    </div>
+                    <p class="text-xs text-slate-300">You will receive real-time alerts for unlisted seller leads in your specified target cities.</p>
+                </div>
+            `;
+            showModal(modalHtml);
+            event.target.reset();
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const modalHtml = `
+                <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900">Message Received</h3>
+                <p class="text-xs text-slate-500">Thank you for contacting The Gill Team.</p>
+                <p class="text-xs text-slate-600 leading-relaxed my-3">
+                    One of our senior agents will return your inquiry within 1-2 hours. For immediate service, call <strong>(209) 555-0199</strong>.
+                </p>
+            `;
+            showModal(modalHtml);
+            event.target.reset();
+        }
+
+        function openCityInsight(city, price, days, sqft, trend) {
+            const modalHtml = `
+                <div class="w-12 h-12 bg-navy-950 text-gold-400 rounded-xl flex items-center justify-center mx-auto text-xl mb-2">
+                    <i class="fa-solid fa-building-user"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900">${city} Market Insight</h3>
+                <p class="text-xs text-slate-500">30-Day Real Estate Snapshot</p>
+                
+                <div class="grid grid-cols-2 gap-3 my-4 text-left">
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold">Median Price</span>
+                        <p class="font-bold text-navy-900 text-base">${price}</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold">Days on Market</span>
+                        <p class="font-bold text-navy-900 text-base">${days}</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold">Price / SqFt</span>
+                        <p class="font-bold text-navy-900 text-base">${sqft}</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold">YoY Growth</span>
+                        <p class="font-bold text-emerald-600 text-base">${trend}</p>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Thinking of buying or selling in <strong>${city}</strong>? Request a custom neighborhood report tailored to your neighborhood.
+                </p>
+            `;
+            showModal(modalHtml);
+        }
+
+        // Mortgage & Equity Savings Calculation Logic
+        function syncExtraPayment(value) {
+            document.getElementById('calc-extra-display').innerText = '$' + parseInt(value).toLocaleString();
+            calculateMortgageSavings();
+        }
+
+        function calculateMortgageSavings() {
+            const homeValue = parseFloat(document.getElementById('calc-home-value').value) || 0;
+            const downPayment = parseFloat(document.getElementById('calc-down-payment').value) || 0;
+            const balance = Math.max(0, homeValue - downPayment);
+            const annualRate = parseFloat(document.getElementById('calc-rate').value) || 0;
+            const years = parseInt(document.getElementById('calc-term').value) || 30;
+            const extraPayment = parseFloat(document.getElementById('calc-extra-slider').value) || 0;
+
+            if (balance <= 0 || annualRate <= 0) return;
+
+            const monthlyRate = (annualRate / 100) / 12;
+            const totalMonthsStd = years * 12;
+
+            const stdMonthlyPayment = balance * (monthlyRate * Math.pow(1 + monthlyRate, totalMonthsStd)) / (Math.pow(1 + monthlyRate, totalMonthsStd) - 1);
+            const stdTotalInterest = (stdMonthlyPayment * totalMonthsStd) - balance;
+
+            let currentBalance = balance;
+            let accMonths = 0;
+            let accTotalInterest = 0;
+            const accMonthlyPayment = stdMonthlyPayment + extraPayment;
+
+            while (currentBalance > 0 && accMonths < totalMonthsStd) {
+                const interestForMonth = currentBalance * monthlyRate;
+                let principalForMonth = accMonthlyPayment - interestForMonth;
+
+                if (currentBalance < principalForMonth) {
+                    principalForMonth = currentBalance;
+                }
+
+                accTotalInterest += interestForMonth;
+                currentBalance -= principalForMonth;
+                accMonths++;
+            }
+
+            const interestSaved = Math.max(0, stdTotalInterest - accTotalInterest);
+            const monthsSaved = totalMonthsStd - accMonths;
+            const yearsSavedInt = Math.floor(monthsSaved / 12);
+            const remMonthsSaved = monthsSaved % 12;
+
+            document.getElementById('calc-interest-saved-display').innerText = '$' + Math.round(interestSaved).toLocaleString();
+            
+            if (monthsSaved > 0) {
+                document.getElementById('calc-years-saved-display').innerText = `${yearsSavedInt} Yrs & ${remMonthsSaved} Mos`;
+            } else {
+                document.getElementById('calc-years-saved-display').innerText = `0 Years`;
+            }
+
+            document.getElementById('calc-std-monthly').innerText = '$' + Math.round(stdMonthlyPayment).toLocaleString();
+            document.getElementById('calc-acc-monthly').innerText = '$' + Math.round(accMonthlyPayment).toLocaleString();
+
+            document.getElementById('calc-std-term-label').innerText = `${years.toFixed(1)} Years`;
+            document.getElementById('calc-acc-term-label').innerText = `${(accMonths / 12).toFixed(1)} Years`;
+
+            const percentWidth = Math.min(100, Math.max(15, (accMonths / totalMonthsStd) * 100));
+            document.getElementById('calc-acc-bar').style.width = percentWidth + '%';
+        }
+
+        function openEquityConsultationModal() {
+            const savedText = document.getElementById('calc-interest-saved-display').innerText;
+
+            const modalHtml = `
+                <div class="w-12 h-12 bg-gold-100 text-gold-600 rounded-xl flex items-center justify-center mx-auto text-xl mb-2">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900">Pre-Approval & Rate Strategy</h3>
+                <p class="text-xs text-slate-500">Lock in your calculated savings of <strong>${savedText}</strong></p>
+
+                <form id="calculator-lead-form" onsubmit="handleCalculatorLeadSubmit(event)" class="space-y-3 text-left mt-4">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Full Name *</label>
+                        <input type="text" required placeholder="Alex Johnson" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-gold-500">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Phone *</label>
+                            <input type="tel" required placeholder="(209) 000-0000" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">Email *</label>
+                            <input type="email" required placeholder="alex@example.com" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-gold-500">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 px-4 bg-gold-600 hover:bg-gold-700 text-white font-bold rounded-xl shadow-lg transition-all text-xs flex items-center justify-center space-x-2">
+                        <span>Schedule Free Strategy Call</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            `;
+            showModal(modalHtml);
+        }
+
+        function handleCalculatorLeadSubmit(event) {
+            event.preventDefault();
+            const modalHtml = `
+                <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-navy-900">Strategy Session Scheduled!</h3>
+                <p class="text-xs text-slate-500">Our preferred mortgage advisor will reach out shortly.</p>
+            `;
+            showModal(modalHtml);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            calculateMortgageSavings();
+        });
+    </script>
+</body>
+</html>
