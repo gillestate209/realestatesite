@@ -1,0 +1,52 @@
+[
+  {
+    "city": "Tracy",
+    "county": "San Joaquin County",
+    "medianPrice": "$663,500",
+    "avgDom": "39 Days",
+    "pricePerSqft": "$385",
+    "listToSale": "99.5%",
+    "yoyChange": "-3.9%",
+    "yoyBadge": "-3.9% YoY"
+  },
+  {
+    "city": "Manteca",
+    "county": "San Joaquin County",
+    "medianPrice": "$594,500",
+    "avgDom": "45 Days",
+    "pricePerSqft": "$301",
+    "listToSale": "99.1%",
+    "yoyChange": "+2.5%",
+    "yoyBadge": "+2.5% YoY"
+  },
+  {
+    "city": "Lathrop",
+    "county": "San Joaquin County",
+    "medianPrice": "$679,500",
+    "avgDom": "66 Days",
+    "pricePerSqft": "$259",
+    "listToSale": "97.7%",
+    "yoyChange": "-5.2%",
+    "yoyBadge": "-5.2% YoY"
+  },
+  {
+    "city": "Ripon",
+    "county": "San Joaquin County",
+    "medianPrice": "$714,500",
+    "avgDom": "35 Days",
+    "pricePerSqft": "$356",
+    "listToSale": "99.3%",
+    "yoyChange": "+7.4%",
+    "yoyBadge": "+7.4% YoY"
+  },
+  {
+    "city": "Modesto",
+    "county": "Stanislaus County",
+    "medianPrice": "$464,700",
+    "avgDom": "26 Days",
+    "pricePerSqft": "$293",
+    "listToSale": "99.2%",
+    "yoyChange": "+3.6%",
+    "yoyBadge": "+3.6% YoY"
+  }
+]
