@@ -151,8 +151,8 @@ function renderTestimonials(reviews) {
       const location = review.location || "Central Valley, CA";
       const initials = review.initials || getInitials(author);
       const rating = Math.max(1, Math.min(5, Number(review.rating) || 5));
-      const statusLabel = review.statusLabel || "Google Review";
-      const highlightTag = review.highlightTag || "5-Star Client Experience";
+      const statusLabel = review.verifiedLabel || "Zillow Review";
+      const highlightTag = review.highlightBadge || "5-Star Client Experience";
       const tagClasses = getTagClasses(review.tagStyle);
       const quote = review.quote || "";
 
