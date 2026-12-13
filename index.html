@@ -13,9 +13,9 @@
                 extend: {
                     colors: {
                         navy: {
-                            800: '#262626',
-                            900: '#141414',
-                            950: '#0A0A0A',
+                            800: '#374151',
+                            900: '#27272A',
+                            950: '#1F2124',
                         },
                         gold: {
                             400: '#F87171',
@@ -45,8 +45,25 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        /* Softer translucent charcoal grey overlay over luxury real estate photography */
         .hero-bg {
-            background-image: linear-gradient(to right, rgba(10, 10, 10, 0.95), rgba(20, 20, 20, 0.85)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80');
+            background-image: linear-gradient(to right, rgba(31, 33, 36, 0.84), rgba(45, 48, 53, 0.72)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Translucent charcoal grey with architectural real estate backdrop for Calculator, Contact & Footer */
+        .charcoal-realestate-bg {
+            background-image: linear-gradient(135deg, rgba(31, 33, 36, 0.86), rgba(42, 45, 50, 0.80)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .charcoal-contact-bg {
+            background-image: linear-gradient(135deg, rgba(31, 33, 36, 0.85), rgba(45, 48, 53, 0.78)), url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .charcoal-footer-bg {
+            background-image: linear-gradient(to bottom, rgba(31, 33, 36, 0.90), rgba(26, 28, 31, 0.94)), url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=2000&q=80');
             background-size: cover;
             background-position: center;
         }
@@ -55,7 +72,7 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #0A0A0A;
+            background: #1F2124;
         }
         ::-webkit-scrollbar-thumb {
             background: #C8102E;
@@ -85,7 +102,7 @@
                 <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-600">
                     <a href="#valuation-section" class="hover:text-gold-600 transition-colors py-1">Home Valuation</a>
                     <a href="#valuation-section" onclick="switchTab('offmarket')" class="hover:text-gold-600 transition-colors py-1">Off-Market Deals</a>
-                    <a href="#market-hub" class="hover:text-gold-600 transition-colors py-1">Market Hub</a>
+                    <a href="#about-us" class="hover:text-gold-600 transition-colors py-1">About Us</a>
                     <a href="#calculator" class="hover:text-gold-600 transition-colors py-1">Savings Calculator</a>
                     <a href="#testimonials" class="hover:text-gold-600 transition-colors py-1">Testimonials</a>
                     <a href="#contact" class="hover:text-gold-600 transition-colors py-1">Contact</a>
@@ -113,7 +130,7 @@
             <div class="px-4 pt-3 pb-6 space-y-3 font-medium text-slate-700">
                 <a href="#valuation-section" onclick="switchTab('valuation')" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Home Valuation</a>
                 <a href="#valuation-section" onclick="switchTab('offmarket')" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">VIP Off-Market Buyer List</a>
-                <a href="#market-hub" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Central Valley Market Hub</a>
+                <a href="#about-us" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">About Us</a>
                 <a href="#calculator" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Mortgage Calculator</a>
                 <a href="#testimonials" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Client Reviews</a>
                 <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Direct Contact</a>
@@ -136,43 +153,43 @@
                 
                 <!-- Headline & Value Proposition -->
                 <div class="lg:col-span-6 text-white space-y-6">
-                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs sm:text-sm font-semibold tracking-wide uppercase">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-zinc-900/50 backdrop-blur-sm border border-gold-500/40 text-gold-400 text-xs sm:text-sm font-semibold tracking-wide uppercase">
                         <i class="fa-solid fa-award"></i>
                         <span>#1 Rated Central Valley Real Estate Specialists</span>
                     </div>
 
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight drop-shadow-sm">
                         Find Your Central Valley <span class="gold-gradient-text">Home Value</span> or Next Investment
                     </h1>
 
-                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                    <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
                         Hyper-local market analytics, targeted buyer networks, and exclusive off-market properties across 
                         <strong class="text-white font-semibold">Manteca, Tracy, Ripon, Lathrop, and Modesto</strong>.
                     </p>
 
-                    <!-- Option C: Compact Hero Portrait / Trust Strip Badge -->
-                    <div class="flex items-center space-x-4 bg-slate-950/75 backdrop-blur-sm border border-gold-500/30 rounded-2xl p-3.5 max-w-lg shadow-lg">
+                    <!-- Compact Hero Portrait / Trust Strip Badge -->
+                    <div class="flex items-center space-x-4 bg-zinc-900/65 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 max-w-lg shadow-lg">
                         <img src="./assets/images/TeamGill_Dark_01_Square.jpg" alt="The Gill Team Central Valley Real Estate Advisors" class="w-16 h-16 rounded-xl object-cover object-top border border-gold-500/40 flex-shrink-0">
                         <div class="min-w-0">
                             <p class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Local Advisors • HomeSmart PV &amp; Associates</p>
                             <p class="font-serif text-base font-bold text-white leading-snug">The Gill Team</p>
-                            <p class="text-xs text-slate-300 truncate">Direct guidance across Tracy, Manteca, Lathrop, Ripon &amp; Modesto.</p>
+                            <p class="text-xs text-slate-200 truncate">Direct guidance across Tracy, Manteca, Lathrop, Ripon &amp; Modesto.</p>
                         </div>
                     </div>
 
                     <!-- Trust Stats Counter Grid -->
-                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-700/60 max-w-lg">
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/20 max-w-lg">
                         <div>
                             <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">$250M+</p>
-                            <p class="text-xs text-slate-400 uppercase tracking-wider mt-0.5">Volume Sold</p>
+                            <p class="text-xs text-slate-200 uppercase tracking-wider mt-0.5">Volume Sold</p>
                         </div>
                         <div>
                             <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">14 Days</p>
-                            <p class="text-xs text-slate-400 uppercase tracking-wider mt-0.5">Avg Days on Market</p>
+                            <p class="text-xs text-slate-200 uppercase tracking-wider mt-0.5">Avg Days on Market</p>
                         </div>
                         <div>
                             <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">99.4%</p>
-                            <p class="text-xs text-slate-400 uppercase tracking-wider mt-0.5">List-To-Sale Ratio</p>
+                            <p class="text-xs text-slate-200 uppercase tracking-wider mt-0.5">List-To-Sale Ratio</p>
                         </div>
                     </div>
                 </div>
@@ -331,105 +348,181 @@
         </div>
     </section>
 
-    <!-- LOCAL MARKET HUB SECTION -->
-    <section id="market-hub" class="py-24 bg-white relative border-y border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
-                <span class="text-gold-600 font-bold text-xs uppercase tracking-widest bg-rose-50 px-3 py-1 rounded-full border border-rose-200">Live Central Valley Analytics</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">Local Real Estate Market Hub</h2>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    Real-time market metrics across key Central Valley communities to help you make informed buying or selling decisions.
-                </p>
-            </div>
+    <!-- ABOUT US SECTION -->
+    <section id="about-us" class="py-24 lg:py-32 bg-white relative border-y border-slate-100 overflow-hidden">
+        <!-- Subtle decorative accent -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-rose-50/70 rounded-full blur-3xl pointer-events-none"></div>
 
-            <!-- Filter Tabs -->
-            <div class="flex flex-wrap items-center justify-center gap-2 mb-10" id="market-filter-bar">
-                <button onclick="filterMarketCards('all')" class="market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-navy-950 text-white shadow-sm" data-city="all">All Cities</button>
-                <button onclick="filterMarketCards('Tracy')" class="market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-city="Tracy">Tracy</button>
-                <button onclick="filterMarketCards('Manteca')" class="market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-city="Manteca">Manteca</button>
-                <button onclick="filterMarketCards('Lathrop')" class="market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-city="Lathrop">Lathrop</button>
-                <button onclick="filterMarketCards('Ripon')" class="market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-city="Ripon">Ripon</button>
-                <button onclick="filterMarketCards('Modesto')" class="market-filter-btn px-4 py-2 text-xs font-bold rounded-xl transition-all bg-slate-100 text-slate-600 hover:bg-slate-200" data-city="Modesto">Modesto</button>
-            </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Column: Large Editorial Portrait of the Two Advisors -->
+                <div class="lg:col-span-6">
+                    <div class="relative max-w-xl mx-auto lg:max-w-none">
+                        <!-- Offset Decorative Framing Layer -->
+                        <div class="hidden sm:block absolute -bottom-5 -left-5 w-full h-full rounded-3xl border-2 border-gold-500/30 bg-slate-50 pointer-events-none"></div>
+                        
+                        <!-- Main Large Photo Container -->
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 bg-zinc-800 aspect-[4/4.5]">
+                            <img src="./assets/images/TeamGill_Dark_01_Square.jpg" 
+                                 alt="The Gill Team — Central Valley Real Estate Advisors" 
+                                 class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]">
+                            
+                            <!-- Translucent charcoal grey bottom gradient & editorial caption pill -->
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-900/85 via-zinc-900/45 to-transparent backdrop-blur-[2px] p-6 sm:p-8">
+                                <div class="flex items-center justify-between gap-4">
+                                    <div>
+                                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400">HomeSmart PV &amp; Associates</p>
+                                        <p class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">The Gill Team</p>
+                                    </div>
+                                    <span class="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-semibold tracking-wide">
+                                        DRE #01400749
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-            <!-- Market Cards Grid (Dynamically populated from ./market-data.json by app.js) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="market-cards-container"></div>
+                <!-- Right Column: Experience, Expertise & Narrative Copy -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="space-y-2.5">
+                        <span class="inline-flex items-center space-x-2 text-gold-600 font-bold text-xs uppercase tracking-[0.2em] bg-rose-50 px-3.5 py-1.5 rounded-full border border-rose-200">
+                            <span>About Us</span>
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 leading-tight">
+                            Meet The Gill Team
+                        </h2>
+                        <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-slate-500">
+                            Central Valley Residential, Investment &amp; Off-Market Specialists
+                        </p>
+                    </div>
+
+                    <div class="w-16 h-1 bg-gradient-to-r from-gold-600 to-gold-400 rounded-full"></div>
+
+                    <div class="space-y-4 text-slate-600 text-base leading-relaxed">
+                        <p>
+                            As a dedicated two-advisor real estate partnership serving <strong class="text-navy-900 font-semibold">Tracy, Manteca, Lathrop, Ripon, and Modesto</strong>, The Gill Team specializes in the strategic buying, selling, and marketing of residential homes, multi-generational properties, and high-yield investment opportunities across California's Central Valley.
+                        </p>
+                        <p>
+                            With deep roots in the 209 and over <strong class="text-navy-900 font-semibold">$250M+ in closed volume</strong>, we combine hyper-local Comparative Market Analysis (CMA) data with proactive off-market deal sourcing. Our hands-on, two-agent model ensures every client receives twice the market intelligence, responsive communication, and fierce negotiation advocacy from initial consultation through closing.
+                        </p>
+                        <p>
+                            We believe real estate is never just about transactions—it is about protecting your equity, simplifying complex decisions, and building lasting relationships with families and investors throughout our community.
+                        </p>
+                    </div>
+
+                    <!-- Core Expertise Highlights -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start space-x-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                            <div class="w-9 h-9 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-chart-pie text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">Precision Pricing &amp; Marketing</h4>
+                                <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Data-backed CMAs achieving a 99.4% list-to-sale ratio in 14 avg days.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                            <div class="w-9 h-9 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-handshake text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">Off-Market &amp; Relocation Network</h4>
+                                <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Exclusive pocket-listing access for Bay Area commuters &amp; local investors.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#contact" class="py-3.5 px-7 bg-navy-950 hover:bg-navy-900 text-white font-bold rounded-xl shadow-lg border border-gold-500/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-sm">
+                            <span>Schedule a Consultation</span>
+                            <i class="fa-solid fa-arrow-right text-gold-400 text-xs"></i>
+                        </a>
+                        <a href="#valuation-section" onclick="switchTab('valuation')" class="py-3.5 px-7 bg-white hover:bg-slate-50 text-navy-900 font-bold rounded-xl border border-slate-300 transition-all flex items-center justify-center space-x-2 text-sm">
+                            <i class="fa-solid fa-house-circle-check text-gold-600"></i>
+                            <span>Request a Free Home Valuation</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
-    <!-- MORTGAGE & EQUITY SAVINGS CALCULATOR SECTION -->
-    <section id="calculator" class="py-24 bg-navy-950 text-white relative overflow-hidden border-t border-slate-800">
-        <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-navy-800/40 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- MORTGAGE & EQUITY SAVINGS CALCULATOR SECTION (Translucent Charcoal Grey + Real Estate Backdrop) -->
+    <section id="calculator" class="py-24 charcoal-realestate-bg text-white relative overflow-hidden border-t border-white/10">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-zinc-700/30 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <span class="text-gold-400 font-bold text-xs uppercase tracking-widest bg-gold-500/10 px-3.5 py-1 rounded-full border border-gold-500/20">
+                <span class="text-gold-400 font-bold text-xs uppercase tracking-widest bg-zinc-900/50 backdrop-blur-sm px-3.5 py-1 rounded-full border border-gold-500/30">
                     <i class="fa-solid fa-calculator mr-1"></i> Interactive Financial Tool
                 </span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold">Mortgage & Equity Savings Calculator</h2>
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold">Mortgage &amp; Equity Savings Calculator</h2>
+                <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
                     Calculate how extra monthly principal payments trim down your interest total and shorten your loan amortization.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 
-                <!-- Inputs Control Panel -->
-                <div class="lg:col-span-6 bg-slate-900/90 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-2xl space-y-6">
-                    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                <!-- Inputs Control Panel (Frosted Translucent Charcoal) -->
+                <div class="lg:col-span-6 bg-zinc-900/65 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-white/15 shadow-2xl space-y-6">
+                    <div class="flex items-center justify-between pb-4 border-b border-white/15">
                         <h3 class="font-serif text-xl font-bold text-white">Mortgage Parameters</h3>
-                        <span class="text-xs text-gold-400 font-semibold bg-gold-500/10 px-2.5 py-1 rounded-md border border-gold-500/20">Real-Time Logic</span>
+                        <span class="text-xs text-gold-400 font-semibold bg-gold-500/15 px-2.5 py-1 rounded-md border border-gold-500/30">Real-Time Logic</span>
                     </div>
 
                     <div class="space-y-5">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Home Purchase Price ($)</label>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-2">Home Purchase Price ($)</label>
                                 <div class="relative">
-                                    <span class="absolute left-3.5 top-3 text-slate-400 font-semibold text-sm">$</span>
-                                    <input type="number" id="calc-home-value" value="650000" step="10000" oninput="calculateMortgageSavings()" class="w-full pl-8 pr-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                    <span class="absolute left-3.5 top-3 text-slate-300 font-semibold text-sm">$</span>
+                                    <input type="number" id="calc-home-value" value="650000" step="10000" oninput="calculateMortgageSavings()" class="w-full pl-8 pr-4 py-2.5 bg-zinc-950/60 border border-white/15 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Down Payment ($)</label>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-2">Down Payment ($)</label>
                                 <div class="relative">
-                                    <span class="absolute left-3.5 top-3 text-slate-400 font-semibold text-sm">$</span>
-                                    <input type="number" id="calc-down-payment" value="130000" step="5000" oninput="calculateMortgageSavings()" class="w-full pl-8 pr-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                    <span class="absolute left-3.5 top-3 text-slate-300 font-semibold text-sm">$</span>
+                                    <input type="number" id="calc-down-payment" value="130000" step="5000" oninput="calculateMortgageSavings()" class="w-full pl-8 pr-4 py-2.5 bg-zinc-950/60 border border-white/15 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
                                 </div>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Interest Rate (%)</label>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-2">Interest Rate (%)</label>
                                 <div class="relative">
-                                    <input type="number" id="calc-rate" value="6.5" step="0.125" min="1" max="15" oninput="calculateMortgageSavings()" class="w-full pl-4 pr-8 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
-                                    <span class="absolute right-3.5 top-3 text-slate-400 font-semibold text-sm">%</span>
+                                    <input type="number" id="calc-rate" value="6.5" step="0.125" min="1" max="15" oninput="calculateMortgageSavings()" class="w-full pl-4 pr-8 py-2.5 bg-zinc-950/60 border border-white/15 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                    <span class="absolute right-3.5 top-3 text-slate-300 font-semibold text-sm">%</span>
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Loan Term</label>
-                                <select id="calc-term" onchange="calculateMortgageSavings()" class="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-2">Loan Term</label>
+                                <select id="calc-term" onchange="calculateMortgageSavings()" class="w-full px-4 py-2.5 bg-zinc-950/60 border border-white/15 rounded-xl text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-gold-500">
                                     <option value="30" selected>30 Years Fixed</option>
                                     <option value="15">15 Years Fixed</option>
                                 </select>
                             </div>
                         </div>
 
-                        <div class="pt-2 border-t border-slate-800">
+                        <div class="pt-2 border-t border-white/15">
                             <div class="flex justify-between items-center mb-2">
                                 <label class="text-xs font-bold uppercase tracking-wider text-gold-400 flex items-center space-x-1.5">
                                     <i class="fa-solid fa-bolt text-xs"></i>
                                     <span>Extra Monthly Principal ($)</span>
                                 </label>
-                                <span class="font-mono text-sm font-bold text-gold-400 bg-gold-500/10 px-2.5 py-0.5 rounded-md border border-gold-500/20" id="calc-extra-display">$300</span>
+                                <span class="font-mono text-sm font-bold text-gold-400 bg-gold-500/15 px-2.5 py-0.5 rounded-md border border-gold-500/30" id="calc-extra-display">$300</span>
                             </div>
 
-                            <input type="range" id="calc-extra-slider" min="0" max="2000" step="25" value="300" oninput="syncExtraPayment(this.value)" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-gold-500">
+                            <input type="range" id="calc-extra-slider" min="0" max="2000" step="25" value="300" oninput="syncExtraPayment(this.value)" class="w-full h-2 bg-zinc-700/80 rounded-lg appearance-none cursor-pointer accent-gold-500">
                             
-                            <div class="flex justify-between text-[11px] text-slate-500 mt-1.5">
+                            <div class="flex justify-between text-[11px] text-slate-300 mt-1.5">
                                 <span>$0 / mo</span>
                                 <span>$500 / mo</span>
                                 <span>$1,000 / mo</span>
@@ -439,56 +532,56 @@
                     </div>
                 </div>
 
-                <!-- Savings Breakdown Output Card -->
-                <div class="lg:col-span-6 bg-gradient-to-br from-slate-900 to-navy-950 p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-2xl flex flex-col justify-between space-y-8">
+                <!-- Savings Breakdown Output Card (Frosted Translucent Charcoal) -->
+                <div class="lg:col-span-6 bg-zinc-900/65 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-white/15 shadow-2xl flex flex-col justify-between space-y-8">
                     <div class="space-y-6">
-                        <div class="bg-gradient-to-r from-gold-500/10 via-gold-500/20 to-gold-500/10 border border-gold-500/30 rounded-2xl p-6 text-center">
+                        <div class="bg-gradient-to-r from-gold-500/15 via-gold-500/20 to-gold-500/15 border border-gold-500/35 rounded-2xl p-6 text-center">
                             <span class="text-xs uppercase tracking-widest text-gold-400 font-bold block mb-1">Total Estimated Interest Saved</span>
                             <span class="font-serif text-4xl sm:text-5xl font-extrabold text-white tracking-tight" id="calc-interest-saved-display">$128,450</span>
                             
-                            <div class="inline-flex items-center space-x-2 mt-3 px-3 py-1 rounded-full bg-slate-950/80 border border-gold-500/30 text-xs text-slate-200">
+                            <div class="inline-flex items-center space-x-2 mt-3 px-3 py-1 rounded-full bg-zinc-950/65 border border-gold-500/30 text-xs text-slate-100">
                                 <i class="fa-solid fa-clock-rotate-left text-gold-400"></i>
-                                <span>Pay Off Home <strong class="text-gold-400 font-bold" id="calc-years-saved-display">6 Years & 4 Months</strong> Earlier</span>
+                                <span>Pay Off Home <strong class="text-gold-400 font-bold" id="calc-years-saved-display">6 Years &amp; 4 Months</strong> Earlier</span>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-4">
-                            <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800">
-                                <span class="text-[11px] text-slate-400 uppercase font-bold block">Standard Monthly (P&I)</span>
-                                <span class="font-serif text-xl sm:text-2xl font-bold text-slate-200" id="calc-std-monthly">$3,287</span>
+                            <div class="bg-zinc-950/55 p-4 rounded-2xl border border-white/10">
+                                <span class="text-[11px] text-slate-300 uppercase font-bold block">Standard Monthly (P&amp;I)</span>
+                                <span class="font-serif text-xl sm:text-2xl font-bold text-slate-100" id="calc-std-monthly">$3,287</span>
                             </div>
-                            <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800">
+                            <div class="bg-zinc-950/55 p-4 rounded-2xl border border-white/10">
                                 <span class="text-[11px] text-gold-400 uppercase font-bold block">Accelerated Monthly</span>
                                 <span class="font-serif text-xl sm:text-2xl font-bold text-gold-400" id="calc-acc-monthly">$3,587</span>
                             </div>
                         </div>
 
                         <div class="space-y-3 pt-2">
-                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Payoff Timeline Comparison</span>
+                            <span class="text-xs font-bold text-slate-300 uppercase tracking-wider block">Payoff Timeline Comparison</span>
                             
                             <div class="space-y-1">
-                                <div class="flex justify-between text-xs text-slate-400">
+                                <div class="flex justify-between text-xs text-slate-300">
                                     <span>Standard Payoff:</span>
                                     <span class="font-bold text-white" id="calc-std-term-label">30.0 Years</span>
                                 </div>
-                                <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden">
-                                    <div class="bg-slate-600 h-full rounded-full w-full"></div>
+                                <div class="w-full bg-zinc-700/80 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-slate-400 h-full rounded-full w-full"></div>
                                 </div>
                             </div>
 
                             <div class="space-y-1">
-                                <div class="flex justify-between text-xs text-slate-300">
+                                <div class="flex justify-between text-xs text-slate-200">
                                     <span class="text-gold-400 font-semibold">Accelerated Payoff:</span>
                                     <span class="font-bold text-gold-400" id="calc-acc-term-label">23.7 Years</span>
                                 </div>
-                                <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden">
+                                <div class="w-full bg-zinc-700/80 h-3 rounded-full overflow-hidden">
                                     <div class="bg-gradient-to-r from-gold-500 to-gold-400 h-full rounded-full transition-all duration-500" id="calc-acc-bar" style="width: 79%;"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="pt-4 border-t border-slate-800">
+                    <div class="pt-4 border-t border-white/15">
                         <button onclick="openEquityConsultationModal()" class="w-full py-4 px-6 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-bold rounded-xl shadow-lg shadow-gold-500/20 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-sm">
                             <i class="fa-solid fa-shield-halved"></i>
                             <span>Lock In Your Rate / Get Pre-Approved</span>
@@ -516,31 +609,31 @@
         </div>
     </section>
 
-    <!-- DIRECT CONTACT & INQUIRY SECTION -->
+    <!-- DIRECT CONTACT & INQUIRY SECTION (Translucent Charcoal Grey + Real Estate Backdrop) -->
     <section id="contact" class="py-24 bg-white border-t border-slate-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-navy-950 rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl relative overflow-hidden">
+            <div class="charcoal-contact-bg rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl border border-white/15 relative overflow-hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
                     <div class="lg:col-span-5 space-y-6">
-                        <span class="text-gold-400 font-bold text-xs uppercase tracking-widest bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20">Get In Touch</span>
+                        <span class="text-gold-400 font-bold text-xs uppercase tracking-widest bg-zinc-900/55 backdrop-blur-sm px-3 py-1 rounded-full border border-gold-500/30">Get In Touch</span>
                         <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">Ready to Make Your Next Real Estate Move?</h2>
-                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
                             Whether you are selling, purchasing an investment property, or looking for your family's next home, our local specialists are here to guide you.
                         </p>
-                        <div class="space-y-4 pt-4 text-sm text-slate-300">
-                            <div class="flex items-center space-x-4">
+                        <div class="space-y-4 pt-4 text-sm text-slate-200">
+                            <div class="flex items-center space-x-4 bg-zinc-900/50 backdrop-blur-sm p-3.5 rounded-2xl border border-white/15 max-w-xs">
                                 <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-gold-400 flex-shrink-0">
                                     <i class="fa-solid fa-phone"></i>
                                 </div>
                                 <div>
-                                    <p class="text-xs text-slate-400">Direct Office Line</p>
+                                    <p class="text-xs text-slate-300">Direct Office Line</p>
                                     <a href="tel:2096313616" class="font-bold text-white hover:text-gold-400 transition-colors">(209) 631-3616</a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-7 bg-white text-slate-800 p-6 sm:p-8 rounded-2xl shadow-xl">
+                    <div class="lg:col-span-7 bg-white/95 backdrop-blur-md text-slate-800 p-6 sm:p-8 rounded-2xl shadow-xl">
                         <h3 class="text-xl font-bold text-navy-900 mb-4">Send Us a Direct Message</h3>
                         <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -572,18 +665,18 @@
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="bg-navy-950 text-slate-400 pt-16 pb-12 border-t border-slate-800">
+    <!-- FOOTER (Translucent Charcoal Grey + Real Estate Backdrop) -->
+    <footer class="charcoal-footer-bg text-slate-300 pt-16 pb-12 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-slate-800">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-white/15">
                 <div class="md:col-span-2 space-y-4">
                     <div class="flex items-center space-x-3">
-                        <div class="w-8 h-8 rounded bg-gold-500 flex items-center justify-center text-navy-950 font-bold">
+                        <div class="w-8 h-8 rounded bg-gold-500 flex items-center justify-center text-white font-bold">
                             <i class="fa-solid fa-house-chimney text-sm"></i>
                         </div>
                         <span class="font-serif text-lg font-bold text-white tracking-tight">THE GILL TEAM</span>
                     </div>
-                    <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+                    <p class="text-xs text-slate-300 max-w-sm leading-relaxed">
                         Premier real estate advisors specializing in residential sales, comparative valuations, and off-market investment opportunities across Northern California's Central Valley.
                     </p>
                 </div>
@@ -592,7 +685,7 @@
                     <ul class="space-y-2 text-xs">
                         <li><a href="#valuation-section" onclick="switchTab('valuation')" class="hover:text-gold-400 transition-colors">Home Valuation</a></li>
                         <li><a href="#valuation-section" onclick="switchTab('offmarket')" class="hover:text-gold-400 transition-colors">Off-Market Buyer List</a></li>
-                        <li><a href="#market-hub" class="hover:text-gold-400 transition-colors">Central Valley Market Hub</a></li>
+                        <li><a href="#about-us" class="hover:text-gold-400 transition-colors">About Us</a></li>
                         <li><a href="#calculator" class="hover:text-gold-400 transition-colors">Mortgage Savings Calculator</a></li>
                     </ul>
                 </div>
@@ -602,15 +695,15 @@
                         <li><span>Tracy, CA</span></li>
                         <li><span>Manteca, CA</span></li>
                         <li><span>Lathrop, CA</span></li>
-                        <li><span>Ripon & Modesto, CA</span></li>
+                        <li><span>Ripon &amp; Modesto, CA</span></li>
                     </ul>
                 </div>
             </div>
-            <div class="space-y-4 text-[11px] text-slate-500 leading-relaxed">
+            <div class="space-y-4 text-[11px] text-slate-400 leading-relaxed">
                 <p>
-                    <strong class="text-slate-400">DRE Licensing & Brokerage Information:</strong> The Gill Team is a licensed real estate sales group under HomeSmart PV & Associates Brokerage. Real Estate Broker DRE License #01400749. Equal Housing Opportunity. All information provided is deemed reliable but is not guaranteed and should be independently verified.
+                    <strong class="text-slate-200">DRE Licensing &amp; Brokerage Information:</strong> The Gill Team is a licensed real estate sales group under HomeSmart PV &amp; Associates Brokerage. Real Estate Broker DRE License #01400749. Equal Housing Opportunity. All information provided is deemed reliable but is not guaranteed and should be independently verified.
                 </p>
-                <div class="flex flex-col sm:flex-row justify-between items-center pt-4 border-t border-slate-900 text-[11px]">
+                <div class="flex flex-col sm:flex-row justify-between items-center pt-4 border-t border-white/10 text-[11px]">
                     <p>&copy; 2026 The Gill Team. All Rights Reserved.</p>
                 </div>
             </div>
@@ -618,7 +711,7 @@
     </footer>
 
     <!-- LEAD CAPTURE MODAL BACKDROP -->
-    <div id="modal-backdrop" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div id="modal-backdrop" class="fixed inset-0 bg-zinc-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 transform transition-all" id="modal-box">
             <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-navy-900 p-2 rounded-full hover:bg-slate-100 transition-colors">
                 <i class="fa-solid fa-xmark text-lg"></i>
