@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADU Conversions &amp; Hwy 99 Industrial Zoning in San Joaquin County | The Gill Team</title>
+    <meta name="description" content="Unlocking property value in San Joaquin County: a practical guide to ADU conversions, SB 9 opportunities, impact fee exemptions, and Highway 99 industrial zoning entitlements.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#374151',
+                            900: '#27272A',
+                            950: '#1F2124',
+                        },
+                        gold: {
+                            400: '#F87171',
+                            500: '#E11D48',
+                            600: '#C8102E',
+                            700: '#991B1B',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #EF4444 0%, #DC2626 55%, #991B1B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Softer translucent charcoal grey overlay over real estate photography */
+        .blog-hero-bg {
+            background-image: linear-gradient(to right, rgba(31, 33, 36, 0.88), rgba(45, 48, 53, 0.78)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .charcoal-cta-bg {
+            background-image: linear-gradient(135deg, rgba(31, 33, 36, 0.88), rgba(42, 45, 50, 0.82)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .charcoal-footer-bg {
+            background-image: linear-gradient(to bottom, rgba(31, 33, 36, 0.90), rgba(26, 28, 31, 0.94)), url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1F2124;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C8102E;
+            border-radius: 4px;
+        }
+    </style>
+
+    <!-- FAQPage Schema Markup (JSON-LD) for Google Rich Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I build an ADU in Manteca, Tracy, or Lathrop without replacing my garage parking?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In most cases under California state law, local cities cannot require replacement off-street parking when you convert an existing garage into a compliant ADU—making garage conversions one of the fastest paths to adding living space or rental income."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there development impact fees for ADUs in San Joaquin County?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ADUs smaller than 750 square feet are exempt from local development impact fees under California law. ADUs 750 square feet or larger may be assessed impact fees strictly proportional to the square footage of the primary dwelling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What makes Highway 99 frontage valuable for industrial zoning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Direct access to Highway 99, Highway 120, I-205, and I-5 positions San Joaquin County parcels inside a major Northern California logistics and distribution corridor, driving strong demand for light industrial (M-1/I-L), cold storage, truck parking, and flex-warehouse space."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the biggest hidden risk when buying unentitled land along Highway 99?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The most common surprises include CEQA environmental review timelines, San Joaquin Valley Air Pollution Control District requirements, Caltrans access/encroachment upgrades, utility extension costs (water, sewer, fire flow), and active Williamson Act agricultural contracts."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-600 selection:text-white">
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300" id="main-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <a href="../index.html" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-navy-950 flex items-center justify-center border border-gold-500/40 group-hover:border-gold-500 transition-colors shadow-md">
+                        <i class="fa-solid fa-house-chimney text-gold-500 text-lg"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl font-bold tracking-tight text-navy-900 group-hover:text-gold-600 transition-colors">THE GILL TEAM</span>
+                        <span class="text-[10px] tracking-widest uppercase text-slate-500 font-semibold -mt-1">Central Valley Real Estate</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="../index.html#valuation-section" class="hover:text-gold-600 transition-colors py-1">Home Valuation</a>
+                    <a href="../index.html#valuation-section" class="hover:text-gold-600 transition-colors py-1">Off-Market Deals</a>
+                    <a href="../index.html#about-us" class="hover:text-gold-600 transition-colors py-1">About Us</a>
+                    <a href="./index.html" class="text-gold-600 font-semibold transition-colors py-1">Blog</a>
+                    <a href="../index.html#calculator" class="hover:text-gold-600 transition-colors py-1">Savings Calculator</a>
+                    <a href="../index.html#contact" class="hover:text-gold-600 transition-colors py-1">Contact</a>
+                </nav>
+
+                <!-- Phone CTA Button -->
+                <div class="hidden sm:flex items-center space-x-4">
+                    <a href="tel:2096313616" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-navy-950 hover:bg-navy-900 text-white font-medium text-sm shadow-md border border-gold-500/30 transition-all transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-phone text-gold-400 text-xs"></i>
+                        <span>(209) 631-3616</span>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex lg:hidden">
+                    <button type="button" id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-100 focus:outline-none" aria-label="Toggle menu">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div class="hidden lg:hidden border-t border-slate-100 bg-white shadow-xl" id="mobile-menu">
+            <div class="px-4 pt-3 pb-6 space-y-3 font-medium text-slate-700">
+                <a href="../index.html#valuation-section" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Home Valuation</a>
+                <a href="../index.html#valuation-section" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">VIP Off-Market Buyer List</a>
+                <a href="../index.html#about-us" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">About Us</a>
+                <a href="./index.html" class="block px-3 py-2.5 rounded-lg bg-rose-50 text-gold-600 font-semibold">Blog</a>
+                <a href="../index.html#calculator" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Mortgage Calculator</a>
+                <a href="../index.html#contact" class="block px-3 py-2.5 rounded-lg hover:bg-slate-50 hover:text-gold-600">Direct Contact</a>
+                <div class="pt-2">
+                    <a href="tel:2096313616" class="flex items-center justify-center space-x-2 w-full py-3 rounded-xl bg-navy-950 text-white font-semibold text-center shadow">
+                        <i class="fa-solid fa-phone text-gold-400"></i>
+                        <span>Call (209) 631-3616</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ARTICLE HERO BANNER -->
+    <section class="blog-hero-bg text-white pt-32 pb-20 sm:pt-36 sm:pb-24 relative overflow-hidden border-b border-white/10">
+        <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-slate-50 to-transparent pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
+            
+            <!-- Breadcrumb -->
+            <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs text-slate-300">
+                <a href="./index.html" class="hover:text-gold-400 transition-colors flex items-center space-x-1">
+                    <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                    <span>Back to Blog</span>
+                </a>
+                <span class="text-slate-500">/</span>
+                <span class="text-gold-400 font-semibold">Commercial &amp; Land Entitlements</span>
+            </nav>
+
+            <!-- Category Badge -->
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-zinc-900/55 backdrop-blur-sm border border-gold-500/40 text-gold-400 text-xs font-semibold uppercase tracking-wider">
+                <i class="fa-solid fa-building"></i>
+                <span>Commercial &amp; Land Entitlements • San Joaquin County</span>
+            </div>
+
+            <!-- H1 Title -->
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-white drop-shadow-sm">
+                ADU Conversions &amp; <span class="gold-gradient-text">Hwy 99 Industrial Zoning</span> in San Joaquin County: What Owners Need to Know
+            </h1>
+
+            <!-- Author / Trust Badge Strip -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-zinc-900/65 backdrop-blur-md border border-white/15 rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center space-x-3.5">
+                    <img src="../assets/images/TeamGill_Dark_01_Square.jpg" alt="The Gill Team" class="w-12 h-12 rounded-xl object-cover object-top border border-gold-500/40 flex-shrink-0">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Local Advisors • HomeSmart PV &amp; Associates</p>
+                        <p class="font-serif text-sm sm:text-base font-bold text-white">By The Gill Team</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 text-xs text-slate-200 border-t sm:border-t-0 pt-2.5 sm:pt-0 border-white/15">
+                    <span><i class="fa-regular fa-clock text-gold-400 mr-1"></i> 7 Min Read</span>
+                    <span><i class="fa-solid fa-location-dot text-gold-400 mr-1"></i> San Joaquin County, CA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN BLOG CONTENT -->
+    <main class="py-10 sm:py-14">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+            <!-- Quick Highlights Strip -->
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200/80 p-6 sm:p-7">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center space-x-2">
+                        <i class="fa-solid fa-compass-drafting text-gold-600"></i>
+                        <span>Key Entitlement &amp; ADU Benchmarks</span>
+                    </span>
+                    <span class="px-2.5 py-0.5 bg-rose-50 text-gold-600 border border-rose-200 text-xs font-bold rounded-full">San Joaquin County</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <span class="text-[10px] font-bold uppercase text-slate-400 block">Impact Fee Exempt</span>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-navy-900">&lt; 750 Sq Ft</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <span class="text-[10px] font-bold uppercase text-slate-400 block">ADU Review Clock</span>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-navy-900">60 Days</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <span class="text-[10px] font-bold uppercase text-slate-400 block">Side / Rear Setback</span>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-navy-900">4 Feet</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <span class="text-[10px] font-bold uppercase text-slate-400 block">Core Corridor</span>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-navy-900">Hwy 99 / 120</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Article Body Card -->
+            <article class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-10 lg:p-12 space-y-8 text-slate-700 leading-relaxed text-base sm:text-[17px]">
+                
+                <!-- Introduction -->
+                <div class="space-y-4">
+                    <p>
+                        Across San Joaquin County—from <strong class="text-navy-900">Manteca</strong> and <strong class="text-navy-900">Lathrop</strong> to <strong class="text-navy-900">Ripon</strong>, <strong class="text-navy-900">Tracy</strong>, and the <strong class="text-navy-900">Stockton–Modesto Highway 99 corridor</strong>—property owners are sitting on more untapped value than standard residential comps reveal. While most homeowners only track median sale prices and days on market, investors and long-term owners are unlocking equity through two distinct land-use strategies: <strong class="text-navy-900">Accessory Dwelling Unit (ADU) conversions</strong> on residential lots and <strong class="text-navy-900">industrial/flex zoning entitlements along Highway 99</strong>.
+                    </p>
+                    <p>
+                        Both paths rely on California state housing laws, local municipal zoning codes, and utility infrastructure—and both require careful due diligence before you spend a dollar on architectural drawings or submit a permit application. Here is a practical breakdown of what residential homeowners, landowners, and commercial investors in San Joaquin County need to know.
+                    </p>
+                </div>
+
+                <hr class="border-slate-100">
+
+                <!-- PART 1: ADU CONVERSIONS -->
+                <section class="space-y-5">
+                    <div class="space-y-1.5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Part 1 • Residential Value-Add</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">
+                            ADU Conversions &amp; SB 9 Opportunities on Residential Lots
+                        </h2>
+                    </div>
+                    <p>
+                        California has systematically streamlined the approval process for <strong class="text-navy-900">Accessory Dwelling Units (ADUs)</strong> and <strong class="text-navy-900">Junior ADUs (JADUs)</strong> through ministerial (by-right) approvals, meaning local cities cannot reject a compliant ADU based on subjective neighborhood pushback. In San Joaquin County, this has made garage conversions, detached backyard cottages, and multi-generational suites one of the highest-ROI plays for both homeowners and small-scale investors.
+                    </p>
+
+                    <h3 class="font-serif text-xl font-bold text-navy-900 pt-2">
+                        1. Detached ADUs vs. Garage Conversions vs. JADUs
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 space-y-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center text-sm shadow-sm">
+                                <i class="fa-solid fa-warehouse"></i>
+                            </div>
+                            <h4 class="font-bold text-navy-900 text-base">Garage Conversions</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Fastest and most cost-effective route because the slab, roof, and framing already exist. Generally exempt from replacement off-street parking requirements under state law.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 space-y-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center text-sm shadow-sm">
+                                <i class="fa-solid fa-house"></i>
+                            </div>
+                            <h4 class="font-bold text-navy-900 text-base">Detached Backyard ADUs</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Ideal for deep lots in older Manteca, Tracy, and Ripon neighborhoods. 800–1,200 sq. ft. units command top rental yield and multi-generational privacy.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 space-y-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-navy-950 text-gold-400 flex items-center justify-center text-sm shadow-sm">
+                                <i class="fa-solid fa-door-open"></i>
+                            </div>
+                            <h4 class="font-bold text-navy-900 text-base">Junior ADUs (JADUs)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Up to 500 sq. ft. carved from existing living space with an efficiency kitchen. Note that JADUs carry owner-occupancy rules that detached ADUs currently do not.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-rose-50/70 border-l-4 border-gold-600 p-5 sm:p-6 rounded-r-2xl my-4 space-y-2">
+                        <h3 class="font-bold text-navy-900 text-base">2. Impact Fees, Setbacks &amp; the 60-Day Approval Clock</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            One of the biggest financial advantages of ADUs under <strong>750 square feet</strong> is <strong>impact fee exemption</strong>: local jurisdictions cannot charge park, traffic, or school development impact fees on ADUs smaller than 750 sq. ft. (fees for units 750 sq. ft. and larger must be charged proportionally to the primary home's square footage). Standard <strong>4-foot side and rear yard setbacks</strong> apply to most detached ADUs, and cities must act on a complete ministerial application within <strong>60 days</strong>. If your home is in an HOA, remember HOAs cannot prohibit compliant ADUs—only enforce reasonable architectural consistency.
+                        </p>
+                    </div>
+
+                    <h3 class="font-serif text-xl font-bold text-navy-900 pt-2">
+                        3. Solar, Electrical Panels &amp; Septic/Sewer Checks
+                    </h3>
+                    <ul class="space-y-3 pl-5 list-disc marker:text-gold-600">
+                        <li>
+                            <strong class="text-navy-900">PG&amp;E vs. Local Irrigation Districts (MID/TID):</strong> Upgrading from a 100-amp to a 200-amp (or 400-amp) main service panel can trigger trenching delays if the utility requires transformer upgrades.
+                        </li>
+                        <li>
+                            <strong class="text-navy-900">Rural County Lots (Septic &amp; Well):</strong> If your property sits in unincorporated San Joaquin County rather than inside city limits, San Joaquin County Environmental Health will review septic tank capacity and leach-field expansion areas before signing off on added bedrooms.
+                        </li>
+                    </ul>
+                </section>
+
+                <hr class="border-slate-100">
+
+                <!-- PART 2: HWY 99 INDUSTRIAL ZONING -->
+                <section class="space-y-5">
+                    <div class="space-y-1.5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Part 2 • Corridor &amp; Land Strategy</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">
+                            Highway 99 Industrial &amp; Logistics Zoning Entitlements
+                        </h2>
+                    </div>
+                    <p>
+                        While ADUs drive residential yield, the <strong class="text-navy-900">Highway 99 corridor</strong>—linking Stockton, Manteca, Ripon, Salida, and Modesto—is one of Northern California’s premier logistics, agribusiness, and light-industrial arteries. Direct proximity to I-5, I-205, Highway 120, and the Union Pacific/BNSF rail network continues to draw distribution hubs, cold-storage operators, truck yards, and flex-space developers.
+                    </p>
+                    <p>
+                        For landowners holding agricultural parcels, older commercial strips, or underutilized highway-frontage lots, understanding <strong class="text-navy-900">zoning entitlements</strong> is the difference between selling at raw land value and capturing entitled-site premiums.
+                    </p>
+
+                    <h3 class="font-serif text-xl font-bold text-navy-900 pt-2">
+                        1. Common Industrial &amp; Flex Zoning Classifications
+                    </h3>
+                    <ul class="space-y-3 pl-5 list-disc marker:text-gold-600">
+                        <li>
+                            <strong class="text-navy-900">Light Industrial (I-L / M-1):</strong> Accommodates clean manufacturing, warehousing, R&amp;D, flex offices, and service-commercial uses with minimal noise or odor impacts.
+                        </li>
+                        <li>
+                            <strong class="text-navy-900">Heavy Industrial / Logistics (I-G / M-2):</strong> Supports high-cube distribution centers, heavy equipment yards, food processing, and intensive manufacturing—subject to stricter environmental buffering from adjacent neighborhoods.
+                        </li>
+                        <li>
+                            <strong class="text-navy-900">Commercial-Industrial Transition / Mixed-Use:</strong> Often eligible for <strong>Conditional Use Permits (CUPs)</strong> or <strong>General Plan Amendments</strong> if the city's updated housing or economic development element encourages corridor revitalization.
+                        </li>
+                    </ul>
+
+                    <h3 class="font-serif text-xl font-bold text-navy-900 pt-2">
+                        2. The Entitlement Pipeline: What Takes Time (and Adds Value)
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                            <span class="w-7 h-7 rounded-lg bg-navy-950 text-gold-400 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">01</span>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">Zoning Verification &amp; Pre-Application Meeting</h4>
+                                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Confirming permitted uses, maximum Floor Area Ratio (FAR), height limits, and truck-turning/ingress-egress standards with the local Planning Division.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                            <span class="w-7 h-7 rounded-lg bg-navy-950 text-gold-400 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">02</span>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">CEQA Environmental Review</h4>
+                                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Discretionary industrial projects trigger CEQA review—from a Categorical Exemption or Mitigated Negative Declaration (MND) to a full EIR if traffic, air quality (SJVAPCD), or ag-land conversion are implicated.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+                            <span class="w-7 h-7 rounded-lg bg-navy-950 text-gold-400 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">03</span>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">Off-Site Infrastructure &amp; Frontage Improvements</h4>
+                                <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">Caltrans encroachment permits along Hwy 99 ramps, curb/gutter/sidewalk dedications, fire-flow water main extensions, and stormwater retention basins are often the largest hidden capital costs.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Callout: Williamson Act -->
+                    <div class="bg-navy-950 text-white rounded-2xl p-6 sm:p-8 my-6 border border-gold-500/30 shadow-lg space-y-3">
+                        <div class="inline-flex items-center space-x-2 text-gold-400 text-xs font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Critical Due Diligence Check</span>
+                        </div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">
+                            The Williamson Act Factor for Ag-to-Industrial Land
+                        </h3>
+                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                            Many edge-of-city parcels near Manteca, Ripon, and south Stockton remain enrolled in <strong class="text-white">Williamson Act (California Land Conservation Act)</strong> contracts for lower agricultural property taxes. Transitioning those parcels to industrial or residential development requires either non-renewal (a multi-year phase-out) or formal cancellation subject to statutory findings and fees. Identifying contract status <em>before</em> going into escrow protects both buyers and sellers from multi-year timeline surprises.
+                        </p>
+                    </div>
+                </section>
+
+                <hr class="border-slate-100">
+
+                <!-- Conclusion & Charcoal Real Estate CTA Banner -->
+                <section class="charcoal-cta-bg text-white rounded-3xl p-6 sm:p-10 border border-white/15 shadow-xl space-y-5">
+                    <span class="inline-block px-3 py-1 rounded-full bg-zinc-900/60 border border-gold-500/40 text-gold-400 text-xs font-bold uppercase tracking-wider">
+                        Homeowners • Investors • Landowners
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
+                        Ready to Evaluate Your Property's Development or Resale Potential?
+                    </h2>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                        Algorithms cannot see setback capacity, sewer line depth, panel amperage, Williamson Act status, or Conditional Use Permit upside. At <strong class="text-white">The Gill Team</strong>, we advise residential homeowners, multi-generational buyers, and commercial/land investors across <strong class="text-white">Manteca, Tracy, Lathrop, Ripon, and Modesto</strong>.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="../index.html#valuation-section" class="py-4 px-6 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-bold rounded-xl shadow-lg shadow-gold-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 text-sm sm:text-base">
+                            <span>Request Valuation / Join Investor List</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="tel:2096313616" class="py-4 px-6 bg-zinc-900/60 hover:bg-zinc-900/80 text-white font-bold rounded-xl border border-white/25 transition-all flex items-center justify-center space-x-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-phone text-gold-400"></i>
+                            <span>Call (209) 631-3616</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Visible FAQ Section matching JSON-LD Schema -->
+                <section class="pt-6 space-y-5">
+                    <h2 class="font-serif text-2xl font-bold text-navy-900">
+                        Frequently Asked Questions: ADUs &amp; Hwy 99 Industrial Zoning
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                            <h3 class="font-bold text-navy-900 text-base mb-1.5">Can I build an ADU in Manteca, Tracy, or Lathrop without replacing my garage parking?</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                In most cases under California state law, local cities cannot require replacement off-street parking when you convert an existing garage into a compliant ADU—making garage conversions one of the fastest paths to adding living space or rental income.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                            <h3 class="font-bold text-navy-900 text-base mb-1.5">Are there development impact fees for ADUs in San Joaquin County?</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                ADUs smaller than <strong>750 square feet</strong> are exempt from local development impact fees under California law. ADUs 750 square feet or larger may be assessed impact fees strictly proportional to the square footage of the primary dwelling.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                            <h3 class="font-bold text-navy-900 text-base mb-1.5">What makes Highway 99 frontage valuable for industrial zoning?</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Direct access to Highway 99, Highway 120, I-205, and I-5 positions San Joaquin County parcels inside a major Northern California logistics and distribution corridor, driving strong demand for light industrial (M-1/I-L), cold storage, truck parking, and flex-warehouse space.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                            <h3 class="font-bold text-navy-900 text-base mb-1.5">What is the biggest hidden risk when buying unentitled land along Highway 99?</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                The most common surprises include CEQA environmental review timelines, San Joaquin Valley Air Pollution Control District requirements, Caltrans access/encroachment upgrades, utility extension costs (water, sewer, fire flow), and active Williamson Act agricultural contracts.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- FOOTER (Translucent Charcoal Grey + Real Estate Backdrop) -->
+    <footer class="charcoal-footer-bg text-slate-300 pt-16 pb-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-white/15">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded bg-gold-500 flex items-center justify-center text-white font-bold">
+                            <i class="fa-solid fa-house-chimney text-sm"></i>
+                        </div>
+                        <span class="font-serif text-lg font-bold text-white tracking-tight">THE GILL TEAM</span>
+                    </div>
+                    <p class="text-xs text-slate-300 max-w-sm leading-relaxed">
+                        Premier real estate advisors specializing in residential sales, comparative valuations, and off-market investment opportunities across Northern California's Central Valley.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase text-white tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="../index.html#valuation-section" class="hover:text-gold-400 transition-colors">Home Valuation</a></li>
+                        <li><a href="../index.html#valuation-section" class="hover:text-gold-400 transition-colors">Off-Market Buyer List</a></li>
+                        <li><a href="../index.html#about-us" class="hover:text-gold-400 transition-colors">About Us</a></li>
+                        <li><a href="./index.html" class="hover:text-gold-400 transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase text-white tracking-wider mb-4">Coverage Areas</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><span>Tracy, CA</span></li>
+                        <li><span>Manteca, CA</span></li>
+                        <li><span>Lathrop, CA</span></li>
+                        <li><span>Ripon &amp; Modesto, CA</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="space-y-4 text-[11px] text-slate-400 leading-relaxed">
+                <p>
+                    <strong class="text-slate-200">DRE Licensing &amp; Brokerage Information:</strong> The Gill Team is a licensed real estate sales group under HomeSmart PV &amp; Associates Brokerage. Real Estate Broker DRE License #01400749. Equal Housing Opportunity. All information provided is deemed reliable but is not guaranteed and should be independently verified.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-between items-center pt-4 border-t border-white/10 text-[11px]">
+                    <p>&copy; 2026 The Gill Team. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const menuIcon = document.getElementById("menu-icon");
+
+        if (mobileMenuBtn && mobileMenu && menuIcon) {
+            mobileMenuBtn.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+                menuIcon.classList.toggle("fa-bars");
+                menuIcon.classList.toggle("fa-xmark");
+            });
+        }
+    </script>
+</body>
+</html>
