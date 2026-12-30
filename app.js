@@ -1,5 +1,5 @@
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpprzepw";
-const RENTCAST_API_KEY = "YOUR_RENTCAST_API_KEY";
+const RENTCAST_API_KEY = "9da6eed5e6b14b91bdc54d045ec77c33";
 const MARKET_FEED_URL = "./market-data.json";
 const REVIEWS_FEED_URL = "./reviews-data.json";
 
