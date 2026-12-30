@@ -87,8 +87,8 @@
 
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-300">
-                    <a href="#valuation-section" class="hover:text-brand-redBright transition-colors py-1">Home Valuation</a>
-                    <a href="#valuation-section" class="hover:text-brand-redBright transition-colors py-1">Off-Market Deals</a>
+                    <a href="#valuation-section" onclick="switchLeadTab('valuation')" class="hover:text-brand-redBright transition-colors py-1">Home Valuation</a>
+                    <a href="#valuation-section" onclick="switchLeadTab('buyer')" class="hover:text-brand-redBright transition-colors py-1">Off-Market Deals</a>
                     <a href="#about-us" class="hover:text-brand-redBright transition-colors py-1">About Us</a>
                     <a href="#calculator" class="hover:text-brand-redBright transition-colors py-1">Savings Calculator</a>
                     <a href="#testimonials" class="hover:text-brand-redBright transition-colors py-1">Testimonials</a>
@@ -116,8 +116,8 @@
         <!-- Mobile Dropdown Navigation -->
         <div class="hidden lg:hidden border-t border-white/10 bg-brand-charcoal shadow-2xl" id="mobile-menu">
             <div class="px-4 pt-3 pb-6 space-y-2 font-medium text-slate-200">
-                <a href="#valuation-section" class="block px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-redBright">Home Valuation</a>
-                <a href="#valuation-section" class="block px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-redBright">VIP Off-Market Buyer List</a>
+                <a href="#valuation-section" onclick="switchLeadTab('valuation')" class="block px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-redBright">Home Valuation</a>
+                <a href="#valuation-section" onclick="switchLeadTab('buyer')" class="block px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-redBright">VIP Off-Market Buyer List</a>
                 <a href="#about-us" class="block px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-redBright">About Us</a>
                 <a href="#calculator" class="block px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-redBright">Mortgage Calculator</a>
                 <a href="#testimonials" class="block px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-brand-redBright">Client Reviews</a>
@@ -479,7 +479,7 @@
                     <h4 class="text-xs font-bold uppercase text-white tracking-wider mb-4">Quick Links</h4>
                     <ul class="space-y-2 text-xs">
                         <li><a href="#valuation-section" class="hover:text-brand-redBright transition-colors">Home Valuation</a></li>
-                        <li><a href="#valuation-section" class="hover:text-brand-redBright transition-colors">Off-Market Buyer List</a></li>
+                        <li><a href="#valuation-section" onclick="switchLeadTab('buyer')" class="hover:text-brand-redBright transition-colors">Off-Market Buyer List</a></li>
                         <li><a href="#about-us" class="hover:text-brand-redBright transition-colors">About Us</a></li>
                         <li><a href="blog/index.html" class="hover:text-brand-redBright transition-colors">Blog</a></li>
                         <li><a href="#calculator" class="hover:text-brand-redBright transition-colors">Mortgage Savings Calculator</a></li>
@@ -530,6 +530,29 @@
 
     <!-- All interactive, Formspree, and RentCast logic is handled in app.js -->
 
+        <script>
+        if (typeof window.switchLeadTab !== "function") {
+            window.switchLeadTab = function (tab) {
+                var valForm = document.getElementById("valuation-form");
+                var buyerForm = document.getElementById("buyer-form");
+                var valBtn = document.getElementById("tab-valuation-btn");
+                var buyerBtn = document.getElementById("tab-buyer-btn");
+                if (!valForm || !buyerForm || !valBtn || !buyerBtn) return;
+
+                if (tab === "buyer") {
+                    valForm.classList.add("hidden");
+                    buyerForm.classList.remove("hidden");
+                    buyerBtn.className = "py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-brand-red text-white shadow transition-all flex items-center justify-center space-x-2";
+                    valBtn.className = "py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center justify-center space-x-2";
+                } else {
+                    buyerForm.classList.add("hidden");
+                    valForm.classList.remove("hidden");
+                    valBtn.className = "py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-brand-red text-white shadow transition-all flex items-center justify-center space-x-2";
+                    buyerBtn.className = "py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center justify-center space-x-2";
+                }
+            };
+        }
+    </script>
     <script src="app.js"></script>
 </body>
 </html>
