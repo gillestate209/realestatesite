@@ -454,7 +454,7 @@ async function postToFormspree(payload) {
 
 // RentCast Valuation Helper
 async function fetchRentCastEstimate(address) {
-  if (!RENTCAST_API_KEY || RENTCAST_API_KEY === "YOUR_RENTCAST_API_KEY") {
+  if (!RENTCAST_API_KEY || RENTCAST_API_KEY === "YOUR_RENTCAST_API_KEY" || RENTCAST_API_KEY === "RENTCAST_API_KEY") {
     return null;
   }
 
@@ -812,4 +812,189 @@ document.addEventListener("DOMContentLoaded", () => {
   initMarketHub();
   initTestimonials();
   calculateMortgageSavings();
+});
+
+// Unified Tab Switcher matching index.html
+window.switchLeadTab = function (tab) {
+  const valForm = document.getElementById("valuation-form");
+  const buyerForm = document.getElementById("buyer-form");
+  const valBtn = document.getElementById("tab-valuation-btn");
+  const buyerBtn = document.getElementById("tab-buyer-btn");
+  if (!valForm || !buyerForm || !valBtn || !buyerBtn) return;
+
+  if (tab === "buyer") {
+    valForm.classList.add("hidden");
+    buyerForm.classList.remove("hidden");
+    buyerBtn.className = "py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-brand-red text-white shadow transition-all flex items-center justify-center space-x-2";
+    valBtn.className = "py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center justify-center space-x-2";
+  } else {
+    buyerForm.classList.add("hidden");
+    valForm.classList.remove("hidden");
+    valBtn.className = "py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-brand-red text-white shadow transition-all flex items-center justify-center space-x-2";
+    buyerBtn.className = "py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center justify-center space-x-2";
+  }
+};
+
+// Lead Modal Helper matching index.html (#lead-modal)
+function showLeadModal(title, message, estimatePrice, estimateRange) {
+  const modal = document.getElementById("lead-modal");
+  const modalTitle = document.getElementById("modal-title");
+  const modalMessage = document.getElementById("modal-message");
+  const resultBox = document.getElementById("modal-valuation-result");
+  const priceEl = document.getElementById("modal-estimate-price");
+  const rangeEl = document.getElementById("modal-estimate-range");
+
+  if (!modal) return;
+  if (modalTitle) modalTitle.textContent = title || "Request Received";
+  if (modalMessage) modalMessage.textContent = message || "Thank you for contacting The Gill Team. We will follow up shortly.";
+
+  if (resultBox && priceEl && rangeEl) {
+    if (estimatePrice) {
+      priceEl.textContent = estimatePrice;
+      rangeEl.textContent = estimateRange ? `Estimated Range: ${estimateRange}` : "";
+      resultBox.classList.remove("hidden");
+    } else {
+      resultBox.classList.add("hidden");
+    }
+  }
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function hideLeadModal() {
+  const modal = document.getElementById("lead-modal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+
+// Bind #valuation-form and #buyer-form submit events & modal close button
+document.addEventListener("DOMContentLoaded", () => {
+  const closeBtn = document.getElementById("close-modal-btn");
+  const leadModal = document.getElementById("lead-modal");
+  if (closeBtn) {
+    closeBtn.addEventListener("click", hideLeadModal);
+  }
+  if (leadModal) {
+    leadModal.addEventListener("click", (e) => {
+      if (e.target === leadModal) hideLeadModal();
+    });
+  }
+
+  // Valuation Form (#valuation-form)
+  const valuationForm = document.getElementById("valuation-form");
+  if (valuationForm) {
+    valuationForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submitBtn = valuationForm.querySelector('button[type="submit"]');
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+
+      const address = document.getElementById("val-address")?.value.trim() || "";
+      const fullName = document.getElementById("val-name")?.value.trim() || "";
+      const phone = document.getElementById("val-phone")?.value.trim() || "";
+      const email = document.getElementById("val-email")?.value.trim() || "";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Submitting...</span><i class="fa-solid fa-spinner fa-spin text-sm"></i>';
+      }
+
+      let rentcastSummary = "Pending manual CMA from The Gill Team";
+      let priceStr = null;
+      let rangeStr = null;
+
+      try {
+        const avm = await fetchRentCastEstimate(address);
+        if (avm && typeof avm.price === "number") {
+          priceStr = formatCurrency(avm.price);
+          const lowStr = avm.priceRangeLow ? formatCurrency(avm.priceRangeLow) : "N/A";
+          const highStr = avm.priceRangeHigh ? formatCurrency(avm.priceRangeHigh) : "N/A";
+          rangeStr = `${lowStr} – ${highStr}`;
+          rentcastSummary = `${priceStr} (Range: ${rangeStr})`;
+        }
+      } catch (err) {
+        console.warn("RentCast valuation lookup skipped/unavailable:", err);
+      }
+
+      try {
+        await postToFormspree({
+          formType: "Home Valuation",
+          address,
+          name: fullName,
+          phone,
+          email,
+          automatedEstimate: rentcastSummary
+        });
+
+        valuationForm.reset();
+        showLeadModal(
+          "Valuation Request Received",
+          "Thank you! The Gill Team received your property details and is preparing your custom Central Valley pricing & equity analysis.",
+          priceStr,
+          rangeStr
+        );
+      } catch (err) {
+        console.error(err);
+        showLeadModal(
+          "Submission Error",
+          "We could not submit your request right now. Please try again or call The Gill Team directly at (209) 631-3616."
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+      }
+    });
+  }
+
+  // Off-Market Buyer Form (#buyer-form)
+  const buyerForm = document.getElementById("buyer-form");
+  if (buyerForm) {
+    buyerForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submitBtn = buyerForm.querySelector('button[type="submit"]');
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+
+      const city = document.getElementById("buyer-city")?.value || "";
+      const budget = document.getElementById("buyer-budget")?.value.trim() || "";
+      const fullName = document.getElementById("buyer-name")?.value.trim() || "";
+      const phone = document.getElementById("buyer-phone")?.value.trim() || "";
+      const email = document.getElementById("buyer-email")?.value.trim() || "";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Submitting...</span><i class="fa-solid fa-spinner fa-spin text-sm"></i>';
+      }
+
+      try {
+        await postToFormspree({
+          formType: "Off-Market Buyer List",
+          city,
+          budget,
+          name: fullName,
+          phone,
+          email
+        });
+
+        buyerForm.reset();
+        showLeadModal(
+          "You're on the VIP List",
+          `Thank you! We will notify you when matching off-market properties open up in ${city}${budget ? " (" + budget + ")" : ""}.`
+        );
+      } catch (err) {
+        console.error(err);
+        showLeadModal(
+          "Submission Error",
+          "We could not submit your request right now. Please try again or call The Gill Team directly at (209) 631-3616."
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+      }
+    });
+  }
 });
